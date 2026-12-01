@@ -36,6 +36,22 @@ export interface CasoonPagesOptions {
   branch?: string;
   /** Project accent colour for light and dark theme. Default: CASOON petrol. Both must meet 4.5:1 on the page background. */
   accent?: { light: string; dark: string };
+  /**
+   * Project favicon, as paths in the project's `public/` (resolved with `base`). Each one is
+   * optional; what is not set stays the CASOON favicon (SVG only).
+   */
+  favicon?: { svg?: string; ico?: string; appleTouch?: string };
+  /**
+   * Project logo for the header, as paths in `public/`: one image per theme. Set, the header
+   * shows the image instead of the project name (`alt` defaults to the name, `height` in px
+   * defaults to 28). Not set: the name as text.
+   */
+  logo?: { light: string; dark: string; alt?: string; height?: number };
+  /**
+   * Preview image for shared links, a path in `public/` (1200 × 630). Set, the theme writes no
+   * `og.png` and `og:image` points to this file. Not set: the theme generates one.
+   */
+  ogImage?: string;
   /** Registry and API-doc links (crates.io, npm, docs.rs …). */
   packages?: PackageLink[];
   /** Docs sidebar groups: folder name in docs/ → label, in display order. Root-level pages join the first group. */
@@ -80,10 +96,24 @@ export interface ResolvedConfig
   extends Required<
     Omit<
       CasoonPagesOptions,
-      'accent' | 'changelog' | 'showcase' | 'demo' | 'mdxComponents' | 'catalog' | 'useCases'
+      | 'accent'
+      | 'favicon'
+      | 'logo'
+      | 'ogImage'
+      | 'changelog'
+      | 'showcase'
+      | 'demo'
+      | 'mdxComponents'
+      | 'catalog'
+      | 'useCases'
     >
   > {
   accent: { light: string; dark: string } | null;
+  /** Project favicon paths in `public/`; empty strings where the CASOON default stays. */
+  favicon: { svg: string; ico: string; appleTouch: string };
+  logo: { light: string; dark: string; alt: string; height: number } | null;
+  /** Path of the project's preview image in `public/`, or an empty string for the generated one. */
+  ogImage: string;
   /** Absolute path to CHANGELOG.md, or null when disabled. */
   changelog: string | null;
   hasShowcase: boolean;
@@ -138,6 +168,20 @@ export default function casoonPages(options: CasoonPagesOptions): AstroIntegrati
           license: options.license ?? 'MIT',
           branch: options.branch ?? 'main',
           accent: options.accent ?? null,
+          favicon: {
+            svg: options.favicon?.svg ?? '',
+            ico: options.favicon?.ico ?? '',
+            appleTouch: options.favicon?.appleTouch ?? '',
+          },
+          logo: options.logo
+            ? {
+                light: options.logo.light,
+                dark: options.logo.dark,
+                alt: options.logo.alt ?? options.name,
+                height: options.logo.height ?? 28,
+              }
+            : null,
+          ogImage: options.ogImage ?? '',
           packages: options.packages ?? [],
           docsGroups: options.docsGroups ?? {},
           docsDir: options.docsDir ?? 'docs',
@@ -205,7 +249,7 @@ export default function casoonPages(options: CasoonPagesOptions): AstroIntegrati
           ),
         });
       },
-      // Sitemap and OG image need absolute URLs, so both depend on `site`.
+      // Sitemap and OG image (unless the project brings its own) need absolute URLs, so both depend on `site`.
       'astro:build:done': async ({ dir, pages }) => {
         const base = site;
         if (!base) return;
@@ -224,7 +268,9 @@ export default function casoonPages(options: CasoonPagesOptions): AstroIntegrati
               `${urls.join('\n')}\n</urlset>\n`
           );
         }
-        await writeFile(new URL('og.png', dir), await renderOgImage(resolved, base));
+        if (!resolved.ogImage) {
+          await writeFile(new URL('og.png', dir), await renderOgImage(resolved, base));
+        }
       },
     },
   };

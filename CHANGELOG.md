@@ -6,6 +6,12 @@ site renders.
 
 ## [Unreleased]
 
+## [0.20.0] - 2026-12-01
+
+### Added
+
+- **Project branding:** The options `favicon` (`svg`, `ico`, `appleTouch`), `logo` (`light`, `dark`, `alt`, `height`) and `ogImage` let a project bring its own favicon, header logo and preview image from its `public/` folder. Each one is optional; without them a site looks as before (CASOON favicon, name as text, generated `og.png`).
+
 ## [0.19.0] - 2026-11-25
 
 ### Changed
