@@ -79,6 +79,9 @@ export const collections = { docs: docsCollection() };
 | `license` | `MIT` | SPDX id for footer and JSON-LD; `false` for proprietary code names no licence, and the OG image and `Hero` read "CASOON" instead of "CASOON Open Source" |
 | `branch` | `main` | "Edit this page" links |
 | `accent` | CASOON petrol | `{ light, dark }` project colour; needs 4.5:1 on `#f4f1eb` and `#151412` |
+| `favicon` | CASOON favicon | `{ svg?, ico?, appleTouch? }`, paths in the project's `public/`; each one optional |
+| `logo` | project name as text | `{ light, dark, alt?, height? }`, paths in `public/`; the header shows the image of the active theme instead of the name |
+| `ogImage` | generated `og.png` | path in `public/` (1200 × 630); set, the theme writes no `og.png` and `og:image` points to the file |
 | `packages` | `[]` | Registry and API-doc links in the footer |
 | `docsGroups` | `{}` | Sidebar groups: folder in `docs/` → label, in order. Root pages join the first group |
 | `changelog` | `../CHANGELOG.md` | Path relative to `site/`, or `false` |
