@@ -33,6 +33,7 @@ import {
   StatBand,
   Terminal,
   Tradeoffs,
+  VideoEmbed,
 } from '@casoon/pages-theme/components';
 import Base from '@casoon/pages-theme/layouts/Base.astro';
 import { parseChangelog } from '@casoon/pages-theme/lib/changelog';
@@ -378,6 +379,15 @@ fn main() -> anyhow::Result<()> {
         { topic: 'Cost to the reader', cells: ['0 ms', '**180 ms** of script', '0 ms'] },
         { topic: 'Editing', cells: ['Edit the ANSI file and rebuild; the same holds for all three.'] },
       ]}
+    />
+    <VideoEmbed
+      id="dQw4w9WgXcQ"
+      title="A sample video"
+      poster={url('sample-output.svg')}
+      width={960}
+      height={400}
+      duration="1:45"
+      caption="A facade, not a player: the poster is a file of the project and the link opens YouTube."
     />
     <Figure
       ground="sand"

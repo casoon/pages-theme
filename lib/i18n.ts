@@ -63,6 +63,8 @@ const en = {
   newIn: (version: string) => `New in v${version}`,
   zoomImage: (alt: string) => (alt ? `Enlarge image: ${alt}` : 'Enlarge image'),
   close: 'Close',
+  watchOnYoutube: (title: string, duration?: string) =>
+    `Watch on YouTube, opens in a new tab: ${title}${duration ? ` (${duration})` : ''}`,
   useCases: 'Use cases',
   useCasesLead: (name: string, count: number) =>
     `${count === 1 ? 'One job' : `${count} jobs`} ${name} gets used for. Each one names what you need and where to start.`,
@@ -137,6 +139,8 @@ const de: Strings = {
   newIn: (version) => `Neu in v${version}`,
   zoomImage: (alt) => (alt ? `Bild vergrößern: ${alt}` : 'Bild vergrößern'),
   close: 'Schließen',
+  watchOnYoutube: (title, duration) =>
+    `Auf YouTube ansehen, öffnet in neuem Tab: ${title}${duration ? ` (${duration})` : ''}`,
   useCases: 'Einsatzfälle',
   useCasesLead: (name, count) =>
     `${count === 1 ? 'Eine Aufgabe' : `${count} Aufgaben`}, für die ${name} eingesetzt wird. Zu jeder steht, was man braucht und wo man anfängt.`,
