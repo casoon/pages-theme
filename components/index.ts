@@ -42,3 +42,4 @@ export { default as Terminal } from './Terminal.astro';
 export { default as Tour } from './Tour.astro';
 export { default as Tradeoffs } from './Tradeoffs.astro';
 export { default as UseCases } from './UseCases.astro';
+export { default as VideoEmbed } from './VideoEmbed.astro';

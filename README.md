@@ -160,6 +160,7 @@ Import from `@casoon/pages-theme/components` in `.astro` files; available direct
 | `LinkList` | Linked rows of title, sentence and arrow between hairlines; `group` fills it from a folder in `docs/`, `layout="cards"` sets short links with a tag as cards |
 | `StepPath` | A reading path of a few numbered, linked steps in one sand band, for the docs entry page |
 | `Figure` | Image or drawing (default slot) in a frame with title and caption, `ground="sand"` for a diagram; fills its container (full section width, or the medium of a `Split`); `zoom` opens the image at full size on click (popover, no script) |
+| `VideoEmbed` | YouTube video as a facade: a local poster with a play mark, linked to the video (and `list`) on YouTube; no request to YouTube until the visitor follows the link, no script; fills its container like `Figure` |
 | `SpecList` | Term/value rows over the full width between hairlines (`<dl>`), for the data sheet of a page |
 | `Flow` | 3–5 stages from input to result, each with its artifact (`index.md`, `dist/`) in a mono chip |
 | `Integrations` | Grid of what the project plugs into: icon tile, name, category |
