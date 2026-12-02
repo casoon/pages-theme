@@ -6,6 +6,8 @@ site renders.
 
 ## [Unreleased]
 
+## [0.21.0] - 2026-12-02
+
 ### Added
 
 - **Components:** `VideoEmbed` shows a YouTube video as a facade: a poster from the project, linked to the video on YouTube. The page makes no request to YouTube and loads no script.
