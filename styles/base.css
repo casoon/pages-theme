@@ -290,6 +290,11 @@ h2.cp-label::before {
   font-weight: 600;
   text-align: left;
 }
+/* A link in a header cell keeps the heading colour: the accent only has to meet 4.5:1 on the page
+   background, and the header cell's --bg-deep is darker. The underline still marks it as a link. */
+.cp-prose th a {
+  color: inherit;
+}
 .cp-prose td {
   padding: 11px 16px;
   border-top: 1px solid var(--border);

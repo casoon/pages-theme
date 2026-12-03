@@ -6,6 +6,12 @@ site renders.
 
 ## [Unreleased]
 
+## [0.22.1] - 2026-12-03
+
+### Fixed
+
+- **Docs:** A link in a table header cell takes the heading colour instead of the accent, which did not reach 4.5:1 on the header cell's darker background with every project accent.
+
 ## [0.22.0] - 2026-12-03
 
 ### Added
