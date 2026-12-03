@@ -80,6 +80,11 @@ export interface CasoonPagesOptions {
    */
   demo?: string | false;
   /**
+   * Further header entries after the theme's own, such as a related site: label and an
+   * absolute `https://` URL. Default: none.
+   */
+  nav?: { label: string; href: string }[];
+  /**
    * Module exporting `components: Record<string, AstroComponent>`, relative to the site
    * root, for docs MDX next to the theme's own. `docs/` cannot import anything, so this
    * is how a page reaches something only the site can build — a component rendering the
@@ -193,6 +198,7 @@ export default function casoonPages(options: CasoonPagesOptions): AstroIntegrati
           showcaseLayout: options.showcaseLayout ?? 'list',
           hasUseCases: useCasesPath !== null,
           demo: options.demo === false || options.demo === undefined ? '' : options.demo,
+          nav: options.nav ?? [],
           lang: options.lang ?? 'en',
           showcaseLead: options.showcaseLead ?? '',
         };
