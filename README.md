@@ -89,6 +89,7 @@ export const collections = { docs: docsCollection() };
 | `showcaseLayout` | `list` | Showcase overview: `list` (every example in turn) or `explorer`; see „Showcase explorer" |
 | `useCases` | `./src/use-cases.ts` if it exists | Module exporting `useCases: UseCase[]` (and optionally `lead`, `tradeoffs`), or `false`; see „Use cases" |
 | `demo` | `false` | Header label of a live demo page; the project supplies `src/pages/demo.astro` |
+| `nav` | `[]` | Further header entries after the theme's own: `{ label, href }` with an absolute `https://` URL, e.g. a related site |
 | `mdxComponents` | – | Module exporting `components` for docs MDX, next to the theme's; see „Docs frontmatter" |
 | `lang` | `en` | `en` or `de`: `<html lang>` and the theme's own UI strings (`lib/i18n.ts`); props passed by the project win |
 | `showcaseLead` | – | Lead paragraph of the showcase overview, instead of the theme's generic one |

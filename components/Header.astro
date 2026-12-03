@@ -12,6 +12,7 @@ const nav = [
   ...(config.demo ? [{ label: config.demo, href: url('demo/') }] : []),
   ...(config.hasShowcase ? [{ label: s.showcase, href: url('showcase/') }] : []),
   ...(config.changelog ? [{ label: s.changelog, href: url('changelog/') }] : []),
+  ...config.nav,
 ];
 ---
 

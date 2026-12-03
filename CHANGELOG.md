@@ -6,6 +6,12 @@ site renders.
 
 ## [Unreleased]
 
+## [0.22.0] - 2026-12-03
+
+### Added
+
+- **Header:** The option `nav` adds further header entries after the theme's own, each a label and an absolute URL, so a project can link a related site from the menu.
+
 ## [0.21.0] - 2026-12-02
 
 ### Added
