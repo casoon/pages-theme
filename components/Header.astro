@@ -264,7 +264,17 @@ const nav = [
       padding: 8px 8px 4px 20px;
       border-radius: 24px;
     }
+    .home {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+    .name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
     .tools {
+      flex-shrink: 0;
       margin-left: auto;
     }
     .links {
@@ -278,6 +288,11 @@ const nav = [
       scrollbar-width: none;
     }
   }
+  @media (max-width: 560px) {
+    .version {
+      display: none;
+    }
+  }
   @media (max-width: 480px) {
     :global(:root) {
       --header-h: 109px;
@@ -286,7 +301,14 @@ const nav = [
       padding: 10px 12px 0;
     }
     .inner {
-      padding: 6px 6px 4px 16px;
+      gap: 4px 10px;
+      padding: 6px 6px 4px 14px;
+    }
+    .name {
+      font-size: clamp(14.5px, 4vw, 17px);
+    }
+    .tools {
+      gap: 6px;
     }
     .links {
       margin-left: -8px;
@@ -297,14 +319,10 @@ const nav = [
     }
     .cta {
       min-height: 44px;
-      padding: 0 16px;
+      padding: 0 14px;
+      font-size: 13.5px;
     }
     .arrow {
-      display: none;
-    }
-  }
-  @media (max-width: 350px) {
-    .version {
       display: none;
     }
   }

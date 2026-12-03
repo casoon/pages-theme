@@ -6,6 +6,13 @@ site renders.
 
 ## [Unreleased]
 
+## [0.22.2] - 2026-12-03
+
+### Fixed
+
+- **Header:** Below 960 px, the project name shrinks with an ellipsis and the version pill hides below 560 px, so the project name, theme toggle and GitHub button stay on one row on narrow screens instead of wrapping into three rows.
+- **BuildOutput:** The "All examples →" link stays on one line (`white-space: nowrap`) when the section heading wraps on mobile.
+
 ## [0.22.1] - 2026-12-03
 
 ### Fixed

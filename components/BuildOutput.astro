@@ -38,16 +38,19 @@ const { caption, file, heading = s.buildOutputHeading, size = 'section' } = Astr
   }
   .head {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: 16px;
+    gap: 8px 16px;
     margin-bottom: 20px;
   }
   .head h2 {
     margin: 0;
   }
   .head a {
+    flex-shrink: 0;
     font-size: 14px;
+    white-space: nowrap;
   }
   figure {
     margin: 0;
