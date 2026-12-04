@@ -9,7 +9,7 @@
  */
 import config from 'virtual:casoon-pages/config';
 import type { Release } from '../lib/changelog';
-import { t } from '../lib/i18n';
+import { type Lang, t } from '../lib/i18n';
 import { url } from '../lib/url';
 
 interface Props {
@@ -19,10 +19,12 @@ interface Props {
   max?: number;
   /** Heading level: `section` (default) or the smaller `sub`. */
   size?: 'section' | 'sub';
+  lang?: Lang;
 }
 
-const s = t(config.lang);
-const { release, heading = s.newIn(release.version), max = 3, size = 'section' } = Astro.props;
+const { release, max = 3, size = 'section', lang = config.lang } = Astro.props;
+const s = t(lang);
+const heading = Astro.props.heading ?? s.newIn(release.version);
 const tone = (kind: string) =>
   ['breaking', 'removed', 'security'].includes(kind)
     ? 'brand'

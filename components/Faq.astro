@@ -1,17 +1,19 @@
 ---
 /** Native <details> accordion, no JS. Entries stay independent (several may be open at once). */
 import config from 'virtual:casoon-pages/config';
-import { t } from '../lib/i18n';
+import { type Lang, t } from '../lib/i18n';
 
 interface Props {
   items: { q: string; a: string }[];
   heading?: string;
   /** Heading level: `section` (default) or the smaller `sub`. */
   size?: 'section' | 'sub';
+  lang?: Lang;
 }
 
-const s = t(config.lang);
-const { items, heading = s.faqHeading, size = 'section' } = Astro.props;
+const { items, size = 'section', lang = config.lang } = Astro.props;
+const s = t(lang);
+const heading = Astro.props.heading ?? s.faqHeading;
 // Two columns, filled top to bottom. An odd count would leave an empty field in the frame, so
 // it stays one column.
 const half = items.length / 2;

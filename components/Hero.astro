@@ -10,7 +10,7 @@
  * `tone="invert"` puts any of them on a dark brand ground.
  */
 import config from 'virtual:casoon-pages/config';
-import { eyebrow as eyebrowFor } from '../lib/i18n';
+import { eyebrow as eyebrowFor, type Lang } from '../lib/i18n';
 
 interface Props {
   title: string;
@@ -25,17 +25,19 @@ interface Props {
    * bottom corners or border, a fade into the surface colour above the edge.
    */
   bleed?: boolean;
+  lang?: Lang;
 }
 
 const {
   title,
   lead,
-  eyebrow = eyebrowFor(config.lang, config.license),
   layout = 'split',
   command,
   tone = 'plain',
   bleed = false,
+  lang = config.lang,
 } = Astro.props;
+const eyebrow = Astro.props.eyebrow ?? eyebrowFor(lang, config.license);
 const hasSource = Astro.slots.has('source');
 const hasCaption = Astro.slots.has('caption');
 // An eyebrow that starts with "CASOON" marks the project as one of the family: it is set as a

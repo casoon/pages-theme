@@ -2,10 +2,15 @@
 import config from 'virtual:casoon-pages/config';
 import logo from '../assets/casoon-logo.svg';
 import logoDark from '../assets/casoon-logo-dark.svg';
-import { t } from '../lib/i18n';
+import { type Lang, t } from '../lib/i18n';
 import { AUTHOR_URL, CASOON_URL, catalogUrl, url } from '../lib/url';
 
-const s = t(config.lang);
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = config.lang } = Astro.props;
+const s = t(lang);
 const IMPRESSUM = `${CASOON_URL}impressum/`;
 const DATENSCHUTZ = `${CASOON_URL}datenschutz/`;
 

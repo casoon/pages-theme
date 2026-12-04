@@ -5,17 +5,18 @@
  * "Key facts"); give it on a page that has more than one.
  */
 import config from 'virtual:casoon-pages/config';
-import { t } from '../lib/i18n';
+import { type Lang, t } from '../lib/i18n';
 
 interface Props {
   items: { value: string; label: string }[];
   label?: string;
+  lang?: Lang;
 }
 
-const { items, label } = Astro.props;
+const { items, label, lang = config.lang } = Astro.props;
 ---
 
-<section class="statband" aria-label={label ?? t(config.lang).keyFacts}>
+<section class="statband" aria-label={label ?? t(lang).keyFacts}>
   <dl class:list={[items.length === 4 && 'is-four']}>
     {
       items.map((item) => (
