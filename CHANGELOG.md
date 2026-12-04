@@ -6,6 +6,12 @@ site renders.
 
 ## [Unreleased]
 
+## [0.23.0] - 2026-12-04
+
+### Added
+
+- **Per-page language & switcher:** `Base.astro` accepts optional `lang` (`'en' | 'de'`) and `alternates` (`{ lang, href }[]`) props, emitting `<html lang>`, `<link rel="alternate" hreflang="…">` and a compact language toggle pill in `Header.astro` when alternates are provided. `Header`, `Footer`, `Hero`, `StatBand`, `BuildOutput`, `Quickstart`, `ReleaseHighlights` and `Faq` accept an optional `lang` prop (falling back to `config.lang`), so a project can offer a translated start page (e.g. `/de/`) while keeping docs and showcase in the site's primary language.
+
 ## [0.22.2] - 2026-12-03
 
 ### Fixed

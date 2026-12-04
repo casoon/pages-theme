@@ -1,6 +1,6 @@
 ---
 import config from 'virtual:casoon-pages/config';
-import { t } from '../lib/i18n';
+import { type Lang, t } from '../lib/i18n';
 import { url } from '../lib/url';
 import Button from './Button.astro';
 
@@ -11,10 +11,13 @@ interface Props {
   title?: string;
   /** Heading level: `section` (default) or the smaller `sub`. */
   size?: 'section' | 'sub';
+  lang?: Lang;
 }
 
-const s = t(config.lang);
-const { steps, lead = s.quickstartLead, title = s.quickstartTitle, size = 'section' } = Astro.props;
+const { steps, size = 'section', lang = config.lang } = Astro.props;
+const s = t(lang);
+const lead = Astro.props.lead ?? s.quickstartLead;
+const title = Astro.props.title ?? s.quickstartTitle;
 ---
 
 <section style={size === 'sub' ? '--h-size: var(--h-sub)' : undefined} class="quickstart">
