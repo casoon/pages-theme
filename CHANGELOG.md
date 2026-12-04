@@ -6,6 +6,12 @@ site renders.
 
 ## [Unreleased]
 
+## [0.23.2] - 2026-12-04
+
+### Fixed
+
+- **Hero:** a link in the `caption` slot is underlined, so it is distinguishable without colour (axe `link-in-text-block`).
+
 ## [0.23.1] - 2026-12-04
 
 ### Fixed
