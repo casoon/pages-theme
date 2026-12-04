@@ -6,7 +6,7 @@
  * the tinted card background reuses the brand/accent-soft tokens Callout already carries.
  */
 import config from 'virtual:casoon-pages/config';
-import { t } from '../lib/i18n';
+import { pageLang, t } from '../lib/i18n';
 
 interface Props {
   items: {
@@ -26,7 +26,7 @@ const TONES = ['paper', 'ink', 'accent'];
 const { items, heading } = Astro.props;
 ---
 
-<nav class="anchor-grid" aria-label={heading ?? t(config.lang).overview}>
+<nav class="anchor-grid" aria-label={heading ?? t(pageLang(Astro.locals, config.lang)).overview}>
   {heading && <p class="cp-label">{heading}</p>}
   <ul>
     {

@@ -91,7 +91,7 @@ export const collections = { docs: docsCollection() };
 | `demo` | `false` | Header label of a live demo page; the project supplies `src/pages/demo.astro` |
 | `nav` | `[]` | Further header entries after the theme's own: `{ label, href }` with an absolute `https://` URL, e.g. a related site |
 | `mdxComponents` | – | Module exporting `components` for docs MDX, next to the theme's; see „Docs frontmatter" |
-| `lang` | `en` | `en` or `de`: `<html lang>` and the theme's own UI strings (`lib/i18n.ts`); props passed by the project win |
+| `lang` | `en` | `en` or `de`: `<html lang>` and the theme's own UI strings (`lib/i18n.ts`); props passed by the project win. One page can differ (a translated start page): `<Base lang="de" alternates={[…]}>` sets `<html lang>`, `hreflang` links and the header switch, and every theme component on that page uses its strings |
 | `showcaseLead` | – | Lead paragraph of the showcase overview, instead of the theme's generic one |
 
 #### Version

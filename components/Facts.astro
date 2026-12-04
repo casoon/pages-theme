@@ -6,7 +6,7 @@
  * dashboard of numbers.
  */
 import config from 'virtual:casoon-pages/config';
-import { t } from '../lib/i18n';
+import { pageLang, t } from '../lib/i18n';
 
 interface Props {
   items: { value: string; label: string }[];
@@ -21,7 +21,7 @@ interface Props {
 const { items, layout = 'grid', label } = Astro.props;
 ---
 
-<section class:list={['facts', `is-${layout}`]} aria-label={label ?? t(config.lang).keyFacts}>
+<section class:list={['facts', `is-${layout}`]} aria-label={label ?? t(pageLang(Astro.locals, config.lang)).keyFacts}>
   <dl>
     {
       items.map((f) => (

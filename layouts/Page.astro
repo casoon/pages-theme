@@ -6,7 +6,7 @@
  * title closes the trail as the current page.
  */
 import config from 'virtual:casoon-pages/config';
-import { t } from '../lib/i18n';
+import { pageLang, t } from '../lib/i18n';
 import Base from './Base.astro';
 
 interface Props {
@@ -19,7 +19,7 @@ interface Props {
 }
 
 const { title, description, crumbs = [], width = 'default' } = Astro.props;
-const s = t(config.lang);
+const s = t(pageLang(Astro.locals, config.lang));
 ---
 
 <Base title={title} description={description}>

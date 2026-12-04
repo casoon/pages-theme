@@ -1,6 +1,6 @@
 ---
 import config from 'virtual:casoon-pages/config';
-import { type Lang, t } from '../lib/i18n';
+import { type Lang, pageLang, t } from '../lib/i18n';
 import { url } from '../lib/url';
 
 interface Props {
@@ -8,7 +8,7 @@ interface Props {
   alternates?: { lang: Lang; href: string }[];
 }
 
-const { lang = config.lang, alternates } = Astro.props;
+const { lang = pageLang(Astro.locals, config.lang), alternates } = Astro.props;
 const s = t(lang);
 const otherLang = alternates?.find((a) => a.lang !== lang);
 const homeHref = alternates?.find((a) => a.lang === lang)?.href ?? url();

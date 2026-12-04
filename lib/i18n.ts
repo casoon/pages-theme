@@ -156,6 +156,22 @@ export const strings: Record<Lang, Strings> = { en, de };
 
 export const t = (lang: Lang): Strings => strings[lang];
 
+/** Key in `Astro.locals` under which `Base.astro` keeps the language of the page it renders. */
+const PAGE_LANG = 'casoonPagesLang';
+
+/** Called by `Base.astro`: every theme component inside the page then uses `lang`. */
+export const setPageLang = (locals: object, lang: Lang): void => {
+  (locals as Record<string, unknown>)[PAGE_LANG] = lang;
+};
+
+/**
+ * Language of the page being rendered: the `lang` given to `Base.astro`, else `fallback` (the
+ * site's `lang`). Lets a translated start page get the theme's own strings (copy button, install
+ * label, headings) in its language without a `lang` prop on each component.
+ */
+export const pageLang = (locals: object, fallback: Lang): Lang =>
+  ((locals as Record<string, unknown>)[PAGE_LANG] as Lang | undefined) ?? fallback;
+
 /** "CASOON Open Source" only for a project with an open-source license; `license: false` is not. */
 export const eyebrow = (lang: Lang, license: string | false): string =>
   license ? strings[lang].heroEyebrow : strings[lang].heroEyebrowClosed;

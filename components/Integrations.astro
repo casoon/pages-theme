@@ -5,7 +5,7 @@
  * reasoning as `Badge`). `more`, given, appends a dashed placeholder card.
  */
 import config from 'virtual:casoon-pages/config';
-import { t } from '../lib/i18n';
+import { pageLang, t } from '../lib/i18n';
 
 interface Props {
   items: { name: string; category: string; icon: string; href?: string }[];
@@ -15,7 +15,7 @@ interface Props {
 }
 
 const { items, heading, more } = Astro.props;
-const s = t(config.lang);
+const s = t(pageLang(Astro.locals, config.lang));
 ---
 
 <section class="integrations" aria-label={heading ?? s.overview}>

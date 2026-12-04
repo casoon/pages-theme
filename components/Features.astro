@@ -6,7 +6,7 @@
  */
 import config from 'virtual:casoon-pages/config';
 import { inlineMarkdown } from '../lib/changelog';
-import { t } from '../lib/i18n';
+import { pageLang, t } from '../lib/i18n';
 
 interface Props {
   items: { title: string; body: string; icon?: string }[];
@@ -18,7 +18,7 @@ interface Props {
 
 const {
   items,
-  heading = t(config.lang).featuresHeading,
+  heading = t(pageLang(Astro.locals, config.lang)).featuresHeading,
   layout = 'numbered',
   size = 'section',
 } = Astro.props;

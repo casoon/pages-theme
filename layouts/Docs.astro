@@ -2,7 +2,7 @@
 import config from 'virtual:casoon-pages/config';
 import type { MarkdownHeading } from 'astro';
 import type { DocsNavGroup } from '../lib/docs';
-import { t } from '../lib/i18n';
+import { pageLang, t } from '../lib/i18n';
 import Base from './Base.astro';
 
 interface Props {
@@ -22,7 +22,7 @@ const prev = index > 0 ? flat[index - 1] : undefined;
 const next = index >= 0 && index < flat.length - 1 ? flat[index + 1] : undefined;
 const group = groups.find((g) => g.items.some((item) => item.id === id));
 const toc = headings.filter((h) => h.depth === 2);
-const s = t(config.lang);
+const s = t(pageLang(Astro.locals, config.lang));
 const editUrl = config.repo
   ? `https://github.com/${config.repo}/edit/${config.branch}/${sourcePath}`
   : '';

@@ -6,7 +6,7 @@ import config from 'virtual:casoon-pages/config';
 import favicon from '../assets/favicon.svg';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import { type Lang, t } from '../lib/i18n';
+import { type Lang, setPageLang, t } from '../lib/i18n';
 import { AUTHOR_URL, CASOON_URL, ORGANIZATION_ID, PERSON_ID, url } from '../lib/url';
 
 interface Props {
@@ -20,6 +20,8 @@ interface Props {
 }
 
 const { title, description = config.description, lang = config.lang, alternates } = Astro.props;
+// Theme components rendered inside this page read it (pageLang), so their own strings match.
+setPageLang(Astro.locals, lang);
 const s = t(lang);
 const fullTitle = title
   ? `${title} · ${config.name}`

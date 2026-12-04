@@ -12,7 +12,7 @@
  */
 import config from 'virtual:casoon-pages/config';
 import { inlineMarkdown } from '../lib/changelog';
-import { t } from '../lib/i18n';
+import { pageLang, t } from '../lib/i18n';
 
 interface Props {
   /** The image. Left out: the default slot is the figure. */
@@ -44,7 +44,7 @@ const {
   zoom = false,
 } = Astro.props;
 const padded = ground === 'sand' || Boolean(title) || !src;
-const s = t(config.lang);
+const s = t(pageLang(Astro.locals, config.lang));
 // Stable per image, so a rebuild yields the same markup.
 const zoomId =
   zoom && src

@@ -10,7 +10,7 @@
  * `tone="invert"` puts any of them on a dark brand ground.
  */
 import config from 'virtual:casoon-pages/config';
-import { eyebrow as eyebrowFor, type Lang } from '../lib/i18n';
+import { eyebrow as eyebrowFor, type Lang, pageLang } from '../lib/i18n';
 
 interface Props {
   title: string;
@@ -35,7 +35,7 @@ const {
   command,
   tone = 'plain',
   bleed = false,
-  lang = config.lang,
+  lang = pageLang(Astro.locals, config.lang),
 } = Astro.props;
 const eyebrow = Astro.props.eyebrow ?? eyebrowFor(lang, config.license);
 const hasSource = Astro.slots.has('source');
