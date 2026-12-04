@@ -9,7 +9,7 @@
  */
 import config from 'virtual:casoon-pages/config';
 import type { Release } from '../lib/changelog';
-import { type Lang, t } from '../lib/i18n';
+import { type Lang, pageLang, t } from '../lib/i18n';
 import { url } from '../lib/url';
 
 interface Props {
@@ -22,7 +22,12 @@ interface Props {
   lang?: Lang;
 }
 
-const { release, max = 3, size = 'section', lang = config.lang } = Astro.props;
+const {
+  release,
+  max = 3,
+  size = 'section',
+  lang = pageLang(Astro.locals, config.lang),
+} = Astro.props;
 const s = t(lang);
 const heading = Astro.props.heading ?? s.newIn(release.version);
 const tone = (kind: string) =>

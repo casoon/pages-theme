@@ -6,6 +6,12 @@ site renders.
 
 ## [Unreleased]
 
+## [0.23.1] - 2026-12-04
+
+### Fixed
+
+- **Per-page language:** every theme component on a page with `<Base lang>` uses that language for its own strings (copy button, install label, default headings, callout titles, tab and file labels, footer catalog link), not only the components given a `lang` prop.
+
 ## [0.23.0] - 2026-12-04
 
 ### Added

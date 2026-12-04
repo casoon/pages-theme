@@ -7,7 +7,7 @@
  * One named slot per file id holds the content; `rail` needs none.
  */
 import config from 'virtual:casoon-pages/config';
-import { t } from '../lib/i18n';
+import { pageLang, t } from '../lib/i18n';
 
 interface Props {
   files: { id: string; name: string; path?: string; size?: string; note?: string }[];
@@ -15,7 +15,11 @@ interface Props {
   label?: string;
 }
 
-const { files, view = 'tabs', label = t(config.lang).filesLabel } = Astro.props;
+const {
+  files,
+  view = 'tabs',
+  label = t(pageLang(Astro.locals, config.lang)).filesLabel,
+} = Astro.props;
 const uid = `files-${files.map((f) => f.id).join('-')}`;
 // Narrow screens show the name without its suffix, so five tabs still fit on one line.
 // Only when the stems stay distinct — `data.txt` next to `data.xml` would read as two tabs alike.

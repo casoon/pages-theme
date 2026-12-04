@@ -2,14 +2,14 @@
 import config from 'virtual:casoon-pages/config';
 import logo from '../assets/casoon-logo.svg';
 import logoDark from '../assets/casoon-logo-dark.svg';
-import { type Lang, t } from '../lib/i18n';
+import { type Lang, pageLang, t } from '../lib/i18n';
 import { AUTHOR_URL, CASOON_URL, catalogUrl, url } from '../lib/url';
 
 interface Props {
   lang?: Lang;
 }
 
-const { lang = config.lang } = Astro.props;
+const { lang = pageLang(Astro.locals, config.lang) } = Astro.props;
 const s = t(lang);
 const IMPRESSUM = `${CASOON_URL}impressum/`;
 const DATENSCHUTZ = `${CASOON_URL}datenschutz/`;
@@ -49,7 +49,7 @@ const packageLinks = [
       </span>
       <span class="legal">
         <span>{config.license && `${s.license(config.license)} · `}© {new Date().getFullYear()}</span>
-        {config.repo && <a href={catalogUrl(config.lang)}>{s.allProjects}</a>}
+        {config.repo && <a href={catalogUrl(lang)}>{s.allProjects}</a>}
         <a href={IMPRESSUM}>{s.imprint}</a>
         <a href={DATENSCHUTZ}>{s.privacyPolicy}</a>
       </span>
