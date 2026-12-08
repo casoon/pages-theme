@@ -6,6 +6,12 @@ site renders.
 
 ## [Unreleased]
 
+## [0.24.0] - 2026-12-08
+
+### Changed
+
+- **Code:** syntax highlighting uses an editor-like palette instead of the brand red for everything: keywords purple, types and functions blue, constants amber, strings green, parameters in the accent colour. Each colour reaches at least 5:1 on the code ground in light and dark; code in a `tone="invert"` hero takes the dark values.
+
 ## [0.23.2] - 2026-12-04
 
 ### Fixed
