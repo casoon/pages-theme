@@ -14,10 +14,12 @@ const otherLang = alternates?.find((a) => a.lang !== lang);
 const homeHref = alternates?.find((a) => a.lang === lang)?.href ?? url();
 const path = Astro.url.pathname;
 const websiteHost = config.website && new URL(config.website).host.replace(/^www\./, '');
+const demoHref = lang === 'de' && config.hasDeDemo ? url('de/demo/') : url('demo/');
+const demoLabel = lang === 'de' && config.demoDe ? config.demoDe : config.demo;
 const nav = [
   ...(config.hasUseCases ? [{ label: s.useCases, href: url('use-cases/') }] : []),
   { label: s.docs, href: url('docs/') },
-  ...(config.demo ? [{ label: config.demo, href: url('demo/') }] : []),
+  ...(config.demo ? [{ label: demoLabel, href: demoHref }] : []),
   ...(config.hasShowcase ? [{ label: s.showcase, href: url('showcase/') }] : []),
   ...(config.changelog ? [{ label: s.changelog, href: url('changelog/') }] : []),
   ...config.nav,

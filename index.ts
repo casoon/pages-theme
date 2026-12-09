@@ -74,11 +74,17 @@ export interface CasoonPagesOptions {
   useCases?: string | false;
   /**
    * Live demo: the header label linking to /demo/, or false for none. Default: false.
+   * Pass `{ label, de }` to customise the German label when `src/pages/de/demo.astro` exists.
    *
    * The page itself belongs to the project (`src/pages/demo.astro`) and wraps its
    * running instance in the `Demo` component — the theme only adds the entry.
    */
-  demo?: string | false;
+  demo?: string | false | { label: string; de?: string };
+  /**
+   * Automatic `llms.txt` generation at build time for AI crawlers and coding agents.
+   * Default: `true` (skipped if the project provides its own `public/llms.txt`).
+   */
+  llms?: boolean | { summary?: string };
   /**
    * Further header entries after the theme's own, such as a related site: label and an
    * absolute `https://` URL. Default: none.
@@ -111,6 +117,7 @@ export interface ResolvedConfig
       | 'mdxComponents'
       | 'catalog'
       | 'useCases'
+      | 'llms'
     >
   > {
   accent: { light: string; dark: string } | null;
@@ -125,6 +132,10 @@ export interface ResolvedConfig
   hasUseCases: boolean;
   /** Header label of the demo page, or an empty string when there is none. */
   demo: string;
+  /** Optional German header label of the demo page. */
+  demoDe: string;
+  /** True when `src/pages/de/demo.astro` exists so German pages stay in `/de/demo/`. */
+  hasDeDemo: boolean;
   /** casoon.dev catalog slug, or an empty string when there is none. */
   catalog: string;
 }
@@ -197,7 +208,17 @@ export default function casoonPages(options: CasoonPagesOptions): AstroIntegrati
           hasShowcase: showcasePath !== null,
           showcaseLayout: options.showcaseLayout ?? 'list',
           hasUseCases: useCasesPath !== null,
-          demo: options.demo === false || options.demo === undefined ? '' : options.demo,
+          demo:
+            options.demo === false || options.demo === undefined
+              ? ''
+              : typeof options.demo === 'string'
+                ? options.demo
+                : options.demo.label,
+          demoDe:
+            typeof options.demo === 'object' && options.demo !== null
+              ? (options.demo.de ?? options.demo.label)
+              : '',
+          hasDeDemo: existsSync(resolve(root, 'src/pages/de/demo.astro')),
           nav: options.nav ?? [],
           lang: options.lang ?? 'en',
           showcaseLead: options.showcaseLead ?? '',
@@ -276,6 +297,64 @@ export default function casoonPages(options: CasoonPagesOptions): AstroIntegrati
         }
         if (!resolved.ogImage) {
           await writeFile(new URL('og.png', dir), await renderOgImage(resolved, base));
+        }
+        const robots = new URL('robots.txt', dir);
+        if (!existsSync(robots)) {
+          await writeFile(
+            robots,
+            `User-agent: *\nAllow: /\n\nSitemap: ${new URL('sitemap.xml', base).href}\n`
+          );
+        }
+        const llms = new URL('llms.txt', dir);
+        if (options.llms !== false && !existsSync(llms)) {
+          const lines: string[] = [`# ${resolved.name}`, ''];
+          const lead = resolved.tagline
+            ? `${resolved.tagline}. ${resolved.description}`
+            : resolved.description;
+          lines.push(`> ${lead}`, '');
+          if (typeof options.llms === 'object' && options.llms.summary) {
+            lines.push(options.llms.summary.trim(), '');
+          }
+          if (resolved.packages.length > 0) {
+            lines.push('## Packages', '');
+            for (const pkg of resolved.packages) {
+              lines.push(`- [${pkg.label}](${pkg.href})`);
+            }
+            lines.push('');
+          }
+          const pageList = pages
+            .map((p) => p.pathname)
+            .filter((p) => p !== '404/' && p !== '')
+            .sort();
+          const docsPages = pageList.filter((p) => p.startsWith('docs/'));
+          const otherPages = pageList.filter((p) => !p.startsWith('docs/'));
+          if (docsPages.length > 0) {
+            lines.push('## Documentation', '');
+            for (const p of docsPages) {
+              const title = p
+                .replace(/^docs\//, '')
+                .replace(/\/$/, '')
+                .replace(/\//g, ' / ');
+              lines.push(`- [${title || 'Overview'}](${new URL(p, base).href})`);
+            }
+            lines.push('');
+          }
+          if (otherPages.length > 0) {
+            lines.push('## Pages', '');
+            for (const p of otherPages) {
+              lines.push(`- [${p.replace(/\/$/, '')}](${new URL(p, base).href})`);
+            }
+            lines.push('');
+          }
+          const meta: string[] = [];
+          if (resolved.repo) meta.push(`- GitHub: https://github.com/${resolved.repo}`);
+          if (resolved.website) meta.push(`- Website: ${resolved.website}`);
+          if (resolved.version) meta.push(`- Version: ${resolved.version}`);
+          if (resolved.license) meta.push(`- License: ${resolved.license}`);
+          if (meta.length > 0) {
+            lines.push('## Links', '', ...meta, '');
+          }
+          await writeFile(llms, `${lines.join('\n')}\n`);
         }
       },
     },

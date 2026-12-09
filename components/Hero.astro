@@ -25,6 +25,14 @@ interface Props {
    * bottom corners or border, a fade into the surface colour above the edge.
    */
   bleed?: boolean;
+  /**
+   * `layout="split"` output framing:
+   * - `'glow'` (default) — rounded surface card with the slowly turning orange arc
+   * - `'glow-edge'` — tight 2px glow ring hugging a self-framed output (e.g. a terminal) with no white card behind it
+   * - `'plain'` — subtle static border without the glow animation
+   * - `'none'` — no outer frame at all; the slotted element carries its own shadow and chrome
+   */
+  frame?: 'glow' | 'glow-edge' | 'plain' | 'none';
   lang?: Lang;
 }
 
@@ -35,6 +43,7 @@ const {
   command,
   tone = 'plain',
   bleed = false,
+  frame = 'glow',
   lang = pageLang(Astro.locals, config.lang),
 } = Astro.props;
 const eyebrow = Astro.props.eyebrow ?? eyebrowFor(lang, config.license);
@@ -74,11 +83,23 @@ const family = eyebrow.match(/^CASOON\b\s*(?:·\s*)?(.*)$/);
           </div>
         </div>
         <div class="output-col">
-          <div class="output glow">
-            <div class="glow-inner">
-              <slot name="output" />
-            </div>
-          </div>
+          {
+            frame === 'none' ? (
+              <div class="output">
+                <slot name="output" />
+              </div>
+            ) : frame === 'plain' ? (
+              <div class="output frame-plain">
+                <slot name="output" />
+              </div>
+            ) : (
+              <div class:list={['output', 'glow', frame === 'glow-edge' && 'glow-edge']}>
+                <div class="glow-inner">
+                  <slot name="output" />
+                </div>
+              </div>
+            )
+          }
           {hasCaption && (
             <p class="caption">
               <slot name="caption" />
@@ -289,7 +310,7 @@ const family = eyebrow.match(/^CASOON\b\s*(?:·\s*)?(.*)$/);
     isolation: isolate;
     overflow: hidden;
     border-radius: 30px;
-    background: #f0ebe2;
+    background: var(--bg-deep);
     box-shadow: var(--shadow-lift);
   }
   .glow::before {
@@ -310,6 +331,23 @@ const family = eyebrow.match(/^CASOON\b\s*(?:·\s*)?(.*)$/);
     border-radius: 27px;
     background: var(--surface);
   }
+  /* Tight 2px glow hugging a self-framed element (terminal, window mockup) with no light card behind it. */
+  .glow-edge {
+    border-radius: calc(var(--hero-output-radius, 12px) + 2px);
+    background: transparent;
+  }
+  .glow-edge > .glow-inner {
+    margin: 2px;
+    border-radius: var(--hero-output-radius, 12px);
+    background: transparent;
+  }
+  .frame-plain {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--hero-output-radius, var(--r-card));
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
   .glow-inner :global(.terminal),
   .glow-inner :global(figure) {
     border: 0;
@@ -318,6 +356,11 @@ const family = eyebrow.match(/^CASOON\b\s*(?:·\s*)?(.*)$/);
   @keyframes glow-spin {
     to {
       rotate: 360deg;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .glow::before {
+      animation: none;
     }
   }
   .output,

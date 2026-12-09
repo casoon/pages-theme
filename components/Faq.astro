@@ -19,6 +19,17 @@ const heading = Astro.props.heading ?? s.faqHeading;
 const half = items.length / 2;
 const columns =
   items.length > 1 && items.length % 2 === 0 ? [items.slice(0, half), items.slice(half)] : [items];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  inLanguage: lang,
+  mainEntity: items.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
 ---
 
 <section style={size === 'sub' ? '--h-size: var(--h-sub)' : undefined} class="faq">
@@ -40,6 +51,7 @@ const columns =
       ))
     }
   </div>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 </section>
 
 <style>
@@ -73,6 +85,22 @@ const columns =
   details {
     border-radius: 12px;
     background: var(--bg);
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 220ms ease,
+      content-visibility 220ms allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    details::details-content {
+      transition: none;
+    }
   }
   details[open] {
     background: var(--surface);

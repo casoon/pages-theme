@@ -40,11 +40,15 @@ const accentCss = config.accent
     `@media (prefers-color-scheme:dark){:root:root:not([data-theme="light"]){--accent:${config.accent.dark}}}`
   : '';
 
+const ogLocale = lang === 'de' ? 'de_DE' : 'en_US';
+const defaultAlt = alternates?.find((a) => a.lang === config.lang) ?? alternates?.[0];
+
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareSourceCode',
   name: config.name,
-  description: config.description,
+  description,
+  inLanguage: lang,
   ...(home && { url: home }),
   ...(sameAs.length > 0 && { sameAs }),
   ...(config.repo && { codeRepository: `https://github.com/${config.repo}` }),
@@ -70,7 +74,21 @@ const structuredData = {
           <link rel="alternate" hreflang={alt.lang} href={new URL(alt.href, Astro.site).href} />
         ))
     }
+    {
+      Astro.site && defaultAlt && (
+        <link rel="alternate" hreflang="x-default" href={new URL(defaultAlt.href, Astro.site).href} />
+      )
+    }
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={config.name} />
+    <meta property="og:locale" content={ogLocale} />
+    {
+      alternates
+        ?.filter((alt) => alt.lang !== lang)
+        .map((alt) => (
+          <meta property="og:locale:alternate" content={alt.lang === 'de' ? 'de_DE' : 'en_US'} />
+        ))
+    }
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     {canonical && <meta property="og:url" content={canonical} />}
@@ -82,10 +100,10 @@ const structuredData = {
           <meta property="og:image:height" content="630" />
           <meta property="og:image:alt" content={`${config.name} – ${config.tagline || config.description}`} />
           <meta name="twitter:card" content="summary_large_image" />
-          <link rel="sitemap" href={url('sitemap.xml')} />
         </>
       )
     }
+    {Astro.site && <link rel="sitemap" href={url('sitemap.xml')} />}
     <link rel="icon" href={config.favicon.svg ? url(config.favicon.svg) : favicon.src} type="image/svg+xml" />
     {config.favicon.ico && <link rel="icon" href={url(config.favicon.ico)} sizes="48x48" />}
     {config.favicon.appleTouch && <link rel="apple-touch-icon" href={url(config.favicon.appleTouch)} />}

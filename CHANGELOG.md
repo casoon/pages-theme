@@ -6,6 +6,23 @@ site renders.
 
 ## [Unreleased]
 
+## [0.25.0] - 2026-12-09
+
+### Added
+
+- **Hero:** `frame` prop on `layout="split"` (`'glow'`, `'glow-edge'`, `'plain'`, `'none'`; default `'glow'`), so self-framed outputs such as terminals can use a tight 2px glow ring (`glow-edge`) or no outer frame at all (`none`).
+- **SEO & AI:** automatic `robots.txt` and `llms.txt` generation at build time (skipped when the project ships its own in `public/`; `llms` option accepts `false` or `{ summary }`), `FAQPage` JSON-LD emitted automatically by `<Faq>`, `hreflang="x-default"`, `og:site_name`, `og:locale` and `og:locale:alternate`, and localized `inLanguage` / `description` in `SoftwareSourceCode` JSON-LD.
+- **i18n:** `Header` automatically links `demo` to `/de/demo/` when `lang="de"` and `src/pages/de/demo.astro` exists; `demo` also accepts `{ label, de }` for a German nav label.
+
+### Changed
+
+- **Faq:** progressive-enhancement smooth `<details>` transition (respecting `prefers-reduced-motion: reduce`).
+
+### Fixed
+
+- **Hero:** `.glow` uses `var(--bg-deep)` instead of hardcoded `#f0ebe2` so the card edge adapts cleanly to dark mode, and pauses the glow spin under `prefers-reduced-motion: reduce`.
+- **Base:** `<link rel="sitemap">` is emitted whenever `site` is configured, not only when `ogImage` is set.
+
 ## [0.24.0] - 2026-12-09
 
 ### Changed
