@@ -6,6 +6,13 @@ site renders.
 
 ## [Unreleased]
 
+## [0.26.0] - 2026-12-09
+
+### Added
+
+- **Showcase:** `output.sourceLang` and `output.sourceLabel` on `ShowcaseExample`, so non-HTML produced artifacts (such as `asciicast v2` JSON, SVG, or YAML) render with the right syntax highlighting and header label in both `ShowcaseExplorer` and detail pages.
+- **Showcase detail page (`/showcase/[slug]/`):** renders `group`, `notes`, `output.source`, and `steps` ("How to") below the example panel instead of repeating only the overview card.
+
 ## [0.25.0] - 2026-12-09
 
 ### Added

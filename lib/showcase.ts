@@ -15,8 +15,12 @@ export interface ShowcaseExample {
   output: {
     html: string;
     kind?: 'terminal' | 'panel';
-    /** The produced markup as text, shown beside the input on the explorer's Source tab. */
+    /** The produced artifact as text, shown beside the input on the explorer's Source tab and detail page. */
     source?: string;
+    /** Shiki language for `output.source`. Default: `"html"`. */
+    sourceLang?: string;
+    /** Label in the header bar of `output.source` (e.g. `"HTML"`, `"asciicast v2"`). Default: `"HTML"`. */
+    sourceLabel?: string;
   };
   /**
    * What the renderer did, beside the output on the explorer's Output tab: a short term (an

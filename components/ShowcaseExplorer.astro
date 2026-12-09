@@ -139,9 +139,13 @@ const css = [
                 <div class="pane code">
                   <p class="bar">
                     <span>{s.produced}</span>
-                    <span>HTML</span>
+                    <span>{example.output.sourceLabel ?? 'HTML'}</span>
                   </p>
-                  <Code code={example.output.source} lang="html" theme="css-variables" />
+                  <Code
+                    code={example.output.source}
+                    lang={(example.output.sourceLang ?? 'html') as never}
+                    theme="css-variables"
+                  />
                 </div>
               )}
             </div>

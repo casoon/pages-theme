@@ -1,8 +1,10 @@
 ---
+import { Code } from 'astro:components';
 import config from 'virtual:casoon-pages/config';
 import { examples } from 'virtual:casoon-pages/showcase';
 import ExamplePanel from '../../components/ExamplePanel.astro';
 import Base from '../../layouts/Base.astro';
+import { inlineMarkdown } from '../../lib/changelog';
 import { t } from '../../lib/i18n';
 import { descriptionHtml, descriptionText, type ShowcaseExample } from '../../lib/showcase';
 import { url } from '../../lib/url';
@@ -27,9 +29,66 @@ const s = t(config.lang);
 <Base title={example.title} description={example.description && descriptionText(example.description)}>
   <div class="page">
     <p class="back"><a href={url('showcase/')}>← {s.allExamples}</a></p>
-    <h1>{example.title}</h1>
-    {example.description && <p class="lead cp-inline-code" set:html={descriptionHtml(example.description)} />}
+    <div class="head">
+      {example.group && <p class="group-label">{example.group}</p>}
+      <h1>{example.title}</h1>
+      {example.description && <p class="lead cp-inline-code" set:html={descriptionHtml(example.description)} />}
+    </div>
     <ExamplePanel example={example} headingLevel={2} detailLink={false} />
+    {
+      example.notes && example.notes.length > 0 && (
+        <section class="detail-section notes" aria-labelledby="detail-notes">
+          <h2 id="detail-notes">{s.notes}</h2>
+          <dl>
+            {example.notes.map((note) => (
+              <div>
+                <dt>{note.term}</dt>
+                <dd>
+                  <span class="note-text">{note.text}</span>
+                  {note.result && <span class="note-result">{note.result}</span>}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )
+    }
+    {
+      example.output.source && (
+        <section class="detail-section produced" aria-labelledby="detail-produced">
+          <div class="section-bar">
+            <h2 id="detail-produced">{s.produced}</h2>
+            <span class="badge">{example.output.sourceLabel ?? 'HTML'}</span>
+          </div>
+          <div class="code-box">
+            <Code
+              code={example.output.source}
+              lang={(example.output.sourceLang ?? 'html') as never}
+              theme="css-variables"
+            />
+          </div>
+        </section>
+      )
+    }
+    {
+      example.steps && example.steps.length > 0 && (
+        <section class="detail-section" aria-labelledby="detail-steps">
+          <h2 id="detail-steps">{s.howTo}</h2>
+          <ol class="steps">
+            {example.steps.map((step, n) => (
+              <li>
+                <span class="n" aria-hidden="true">
+                  {n + 1}
+                </span>
+                <span class="step-title">{step.title}</span>
+                <span class="step-body" set:html={inlineMarkdown(step.body)} />
+                {step.code && <code class="step-code">{step.code}</code>}
+              </li>
+            ))}
+          </ol>
+        </section>
+      )
+    }
     <nav class="pager" aria-label={s.pagerShowcase}>
       {
         prev ? (
@@ -63,6 +122,14 @@ const s = t(config.lang);
     margin: 0 0 18px;
     font-size: 14px;
   }
+  .group-label {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
   h1 {
     margin: 0 0 12px;
     color: var(--heading);
@@ -74,6 +141,155 @@ const s = t(config.lang);
     max-width: 62ch;
     margin: 0 0 32px;
     font-size: 17.5px;
+  }
+  .detail-section {
+    margin-top: 36px;
+  }
+  .detail-section h2 {
+    margin: 0 0 14px;
+    color: var(--heading);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  .notes {
+    padding: 20px 24px 8px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+  }
+  .notes h2 {
+    margin: 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+  .notes dl {
+    margin: 0;
+  }
+  .notes dl > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 20px;
+    padding: 12px 0;
+  }
+  .notes dl > div + div {
+    border-top: 1px solid var(--border);
+  }
+  .notes dt {
+    flex: 0 0 140px;
+    color: var(--heading);
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+  }
+  .notes dd {
+    display: flex;
+    flex: 1 1 260px;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    margin: 0;
+  }
+  .note-text {
+    color: var(--heading);
+    font-size: 15px;
+  }
+  .note-result {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+  .produced {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+  }
+  .section-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-bar h2 {
+    margin: 0;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+  .badge {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+  .code-box :global(pre.astro-code) {
+    max-height: 26rem;
+    margin: 0;
+    padding: 18px 20px;
+    border: 0;
+    border-radius: 0;
+    overflow: auto;
+    font-size: 12.5px;
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .steps li {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+  }
+  .n {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--bg);
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+  .step-title {
+    margin-top: 4px;
+    color: var(--heading);
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .step-body {
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  .step-code {
+    display: block;
+    margin-top: auto;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--bg-deep);
+    color: var(--heading);
+    font-size: 12px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
   .pager {
     display: grid;
