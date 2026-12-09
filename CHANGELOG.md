@@ -6,7 +6,7 @@ site renders.
 
 ## [Unreleased]
 
-## [0.24.0] - 2026-12-08
+## [0.24.0] - 2026-12-09
 
 ### Changed
 
