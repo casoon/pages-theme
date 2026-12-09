@@ -84,17 +84,19 @@
   --invert-bg: #11100e;
   --invert-accent: #f0815f;
 
-  /* Syntax highlighting (Shiki "css-variables" theme). */
+  /* Syntax highlighting (Shiki "css-variables" theme): an editor-like palette, so keywords,
+     types and functions, constants and strings read apart. Each colour reaches at least 5:1
+     on --code-bg in both themes; light-dark() follows color-scheme. */
   --astro-code-foreground: var(--text);
   --astro-code-background: var(--code-bg);
-  --astro-code-token-keyword: var(--brand);
-  --astro-code-token-constant: var(--brand);
-  --astro-code-token-string: var(--accent);
-  --astro-code-token-string-expression: var(--accent);
-  --astro-code-token-function: var(--accent);
+  --astro-code-token-keyword: light-dark(#9b2393, #c792ea);
+  --astro-code-token-constant: light-dark(#8a5a00, #e0a66b);
+  --astro-code-token-string: light-dark(#3d7a36, #9fcb7f);
+  --astro-code-token-string-expression: light-dark(#3d7a36, #9fcb7f);
+  --astro-code-token-function: light-dark(#2c5fc0, #7cb1f2);
   --astro-code-token-comment: var(--muted);
-  --astro-code-token-parameter: var(--heading);
-  --astro-code-token-punctuation: var(--text);
+  --astro-code-token-parameter: var(--accent);
+  --astro-code-token-punctuation: var(--muted);
   --astro-code-token-link: var(--accent);
 }
 

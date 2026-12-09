@@ -6,6 +6,16 @@ site renders.
 
 ## [Unreleased]
 
+## [0.24.0] - 2026-12-09
+
+### Changed
+
+- **Code:** syntax highlighting uses an editor-like palette instead of the brand red for everything: keywords purple, types and functions blue, constants amber, strings green, parameters in the accent colour. Each colour reaches at least 5:1 on the code ground in light and dark; code in a `tone="invert"` hero takes the dark values.
+
+### Fixed
+
+- **Compare:** row topics take the same inline Markdown as the cells, so `` `lsp.gdscript.settings` `` is set as code instead of showing its backticks.
+
 ## [0.23.2] - 2026-12-04
 
 ### Fixed

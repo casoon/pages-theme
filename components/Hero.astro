@@ -508,6 +508,8 @@ const family = eyebrow.match(/^CASOON\b\s*(?:·\s*)?(.*)$/);
 
   /* Dark brand ground. Child components follow through the tokens. */
   .invert {
+    /* Dark in both themes, so light-dark() tokens (syntax colours) take their dark value. */
+    color-scheme: dark;
     --heading: #fff;
     --text: rgb(255 255 255 / 0.78);
     --muted: rgb(255 255 255 / 0.68);
