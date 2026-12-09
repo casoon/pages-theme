@@ -8,7 +8,8 @@
  * `{ topic, other, own }`, the last column raised. New: `columns` as a list of `{ title,
  * label?, badge? }` (or plain strings) and rows of `{ topic, cells }`; `highlight` is the index
  * of the raised column (none when left out). A row with a single cell spans all columns.
- * Cells, `lead` take the changelog's inline Markdown subset, so a measurement can be bold.
+ * Topics, cells and `lead` take the changelog's inline Markdown subset, so a measurement can be
+ * bold and a setting name can be code.
  *
  * Under 700 px the table is replaced by a list: per topic an `h3`, beneath it the cells, each
  * with its column title, the raised one on a white surface. Nothing scrolls sideways.
@@ -42,7 +43,7 @@ const legacy = rows.every((row) => !row.cells);
 const highlight = Astro.props.highlight ?? (legacy && cols.length === 2 ? 1 : undefined);
 const spans = (cells: string[]) => cells.length === 1 && cols.length > 1;
 const cellRows = rows.map((row) => ({
-  topic: row.topic,
+  topic: inlineMarkdown(row.topic),
   cells: (row.cells ?? [row.other ?? '', row.own ?? '']).map((c) => inlineMarkdown(c)),
 }));
 // The raised column ends (rounded, with its shadow) at the last row of a run, so a row that
@@ -76,7 +77,7 @@ const body = cellRows.map((row, i) => ({
         {
           body.map((row) => (
             <tr>
-              <th scope="row">{row.topic}</th>
+              <th scope="row" set:html={row.topic} />
               {spans(row.cells) ? (
                 <td colspan={cols.length} class="span" set:html={row.cells[0]} />
               ) : (
@@ -94,7 +95,7 @@ const body = cellRows.map((row, i) => ({
     {
       body.map((row) => (
         <div class="item">
-          <h3>{row.topic}</h3>
+          <h3 set:html={row.topic} />
           {spans(row.cells) ? (
             <p class="cell" set:html={row.cells[0]} />
           ) : (
