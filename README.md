@@ -91,6 +91,7 @@ export const collections = { docs: docsCollection() };
 | `demo` | `false` | Header label of a live demo page; the project supplies `src/pages/demo.astro` |
 | `nav` | `[]` | Further header entries after the theme's own: `{ label, href }` with an absolute `https://` URL, e.g. a related site |
 | `mdxComponents` | – | Module exporting `components` for docs MDX, next to the theme's; see „Docs frontmatter" |
+| `casoon` | – | `{ path, label }`: the casoon.de page that matches the project, e.g. `{ path: '/tool-engineering/', label: 'Tool Engineering' }`; linked in the footer after the CASOON logo |
 | `lang` | `en` | `en` or `de`: `<html lang>` and the theme's own UI strings (`lib/i18n.ts`); props passed by the project win. One page can differ (a translated start page): `<Base lang="de" alternates={[…]}>` sets `<html lang>`, `hreflang` links and the header switch, and every theme component on that page uses its strings |
 | `showcaseLead` | – | Lead paragraph of the showcase overview, instead of the theme's generic one |
 
@@ -292,8 +293,10 @@ itself. One that needs a CDN cannot ship here.
 
 Each page gets canonical URL, meta description, Open Graph and `twitter:card`
 (`summary_large_image`), and JSON-LD `SoftwareSourceCode` with `url`, `codeRepository`, `sameAs`
-(`website` and the `packages` links) and CASOON as author and publisher. All of it needs `site`
-in `astro.config.mjs`.
+(`website` and the `packages` links) and CASOON as author and publisher. Docs pages are a
+`TechArticle` that `isPartOf` the project, with `BreadcrumbList` (project › Docs › page),
+`og:type` `article` and, from the last commit of the source file, `dateModified` and
+`article:modified_time`. All of it needs `site` in `astro.config.mjs`.
 
 - **Title:** the start page is `<name> – <tagline> | CASOON`, other pages `<page> · <name>`.
   Without `tagline` the start page is `<name> | CASOON`. Keep the tagline to a few words, so the
@@ -301,7 +304,10 @@ in `astro.config.mjs`.
 - **OG image:** `og.png` (1200×630) is rendered at build time from name, tagline, description
   and address, in the theme's fonts on the light sand ground, with a short rule and the address
   in petrol (the project's light `accent` when set).
-- **Sitemap:** `sitemap.xml` lists every built page except 404, linked from the head. A project
+- **Sitemap:** `sitemap.xml` lists every built page except 404, linked from the head. Docs
+  pages and the changelog carry `<lastmod>` from their last commit. That needs the full git
+  history: a shallow clone, the default of `actions/checkout`, gets no dates at all, so the
+  Pages workflow checks out with `fetch-depth: 0` (as in `starter/`). A project
   that writes its own — `@casoon/astro-site-files` does — keeps it: the theme skips the file when
   it already exists. That works only when the project's integration is listed before
   `casoonPages()` in `astro.config.mjs`, because the hooks run in that order.

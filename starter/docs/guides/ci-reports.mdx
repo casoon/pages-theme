@@ -1,0 +1,36 @@
+---
+title: Publish CI test output as a page
+description: Capture coloured test output in CI, render it with runemark and publish it next to the build.
+order: 1
+---
+
+{/* TODO(content): one page per task the project solves, titled the way people search for it
+("Publish CI test output as a page", not "CI integration"). Steps with real commands, the
+result, and where the approach stops. Replace this sample or delete the file. */}
+
+Test runners print colours only to a terminal. In CI the log ends up as plain text, or as raw
+escape sequences. This guide keeps the colours and turns the run into a page.
+
+## Capture the output
+
+Force colours on and write the stream to a file:
+
+```sh
+CLICOLOR_FORCE=1 cargo test --color always 2>&1 | tee report.ansi
+```
+
+## Render it
+
+```sh
+runemark render report.ansi --title "Test run" > report.html
+```
+
+## Publish it
+
+Upload `report.html` with the other build artifacts, or copy it into the folder your Pages
+workflow deploys.
+
+## Where it stops
+
+runemark renders what the run printed. It does not parse test results; for a summary per test,
+keep the runner's JUnit or JSON report alongside.

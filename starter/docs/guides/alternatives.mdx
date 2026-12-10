@@ -1,0 +1,33 @@
+---
+title: runemark and the alternatives
+sidebarLabel: Alternatives
+description: When runemark fits, when a screenshot, a terminal player or a plain log is the better choice.
+order: 2
+---
+
+{/* TODO(content): compare by approach and by verifiable properties, with the date of the
+    comparison; say when the project is not the right choice. Other products only by name and
+    only where needed, no logos, no verdicts. Rules: skill casoon-pages, "Inhalte für Suche".
+    Remove the page if the project has no real alternatives. */}
+
+There are several ways to show terminal output on a web page. They differ in what the reader
+gets and what the page has to load. As of December 2026:
+
+<Compare
+  columns={['Screenshot', 'Terminal player', 'runemark']}
+  highlight={2}
+  rows={[
+    { topic: 'Text selectable and searchable', cells: ['No', 'Yes', 'Yes'] },
+    { topic: 'Readable by screen readers', cells: ['Only via alt text', 'Depends on the player', 'Yes, in reading order'] },
+    { topic: 'JavaScript on the page', cells: ['None', 'Required', 'None'] },
+    { topic: 'Shows timing and animation', cells: ['No', 'Yes', 'No'] },
+  ]}
+/>
+
+## When something else fits better
+
+- **The point is the motion** (a progress bar filling, an interactive prompt): a terminal player
+  shows it, runemark shows only the final state.
+- **A quick image in a chat or a slide**: a screenshot is faster to make and nobody needs to
+  select the text.
+- **Logs only for machines**: keep them plain; colours add nothing there.

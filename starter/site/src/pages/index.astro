@@ -9,6 +9,7 @@ import {
   Button,
   CallToAction,
   CodeBlock,
+  Faq,
   Hero,
   Install,
   LinkList,
@@ -144,6 +145,30 @@ fs::write("out.html", html)?;`;
   </Section>
 
   {latestRelease && <ReleaseHighlights release={latestRelease} size="sub" />}
+
+  {/* TODO(content): questions people actually search for or ask in issues, answered in two or
+      three sentences each. Remove the block if there are none yet. Rules: skill casoon-pages,
+      "Inhalte für Suche". */}
+  <Faq
+    items={[
+      {
+        q: 'Does runemark run the command it renders?',
+        a: 'No. It renders output that already exists, captured to a file or piped in. Commands, cursor animation and interactive programs stay outside.',
+      },
+      {
+        q: 'Does the rendered page need JavaScript?',
+        a: 'No. The fragment is static HTML with one stylesheet; colours are CSS custom properties, so light and dark themes work without a script.',
+      },
+      {
+        q: 'How is it different from a screenshot of the terminal?',
+        a: 'The text stays text: it can be selected, searched, translated and read by a screen reader, and it scales with the page instead of blurring.',
+      },
+      {
+        q: 'Can I use it in CI?',
+        a: 'Yes. Capture the test or build output with colours forced on, render it in a build step and publish the HTML with the other artifacts.',
+      },
+    ]}
+  />
 
   <CallToAction
     title="Render your first report in a minute."

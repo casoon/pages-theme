@@ -6,6 +6,19 @@ site renders.
 
 ## [Unreleased]
 
+### Added
+
+- **Build:** a warning lists the files under `src/` and `docs/` that still contain `TODO(content)`, the marker of starter content to fill or remove.
+- **Starter:** a FAQ on the start page, a task guide and an alternatives page under `docs/guides/`, each marked `TODO(content)`.
+- **Footer:** `casoon` option links the casoon.de page that matches the project, with its own link text, next to the CASOON logo.
+- **SEO:** docs pages are marked up as `TechArticle` of the project, with `BreadcrumbList`, `og:type` `article` and the date of the last commit as `dateModified`.
+- **SEO:** `sitemap.xml` carries `<lastmod>` for docs pages and the changelog, from git; a shallow clone gets none. The starter's Pages workflow checks out the full history.
+- **SEO:** the `publisher` in the JSON-LD carries the CASOON `logo` and `sameAs` (GitHub, casoon.dev), as on casoon.de.
+
+### Fixed
+
+- **Footer:** the dark-theme CASOON logo has an empty `alt`, so the link to casoon.de reads "CASOON A CASOON project" instead of naming CASOON twice.
+
 ## [0.26.0] - 2026-12-09
 
 ### Added

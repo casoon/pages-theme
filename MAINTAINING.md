@@ -8,7 +8,7 @@ of the npm package (`files` in `package.json` lists only the theme).
 | Path | Purpose |
 | --- | --- |
 | theme files at the root | `@casoon/pages-theme`, published to npm |
-| `starter/` | template of a project repo: `site/`, `docs/`, `examples/`, `CHANGELOG.md`, `.github/workflows/pages.yml`; sample content |
+| `starter/` | template of a project repo: `site/`, `docs/`, `examples/`, `CHANGELOG.md`, `.github/workflows/pages.yml`; sample content, blocks to fill or remove marked `TODO(content)` |
 | `scripts/init-site.sh` | sets up the site in a new project repo |
 | `scripts/rollout.sh` | brings every project site to the latest theme version |
 | `scripts/check-site.cjs` | checks a built site: axe, links, scripts, external requests |

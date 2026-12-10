@@ -32,6 +32,7 @@ const sourcePath = (entry.filePath ?? '').replace(/^(\.\.\/)+/, '');
   sourcePath={sourcePath}
   groups={groups}
   headings={headings}
+  dateModified={config.lastmod[sourcePath]}
 >
   {/* docs/ sits outside site/ and cannot import packages; theme components are provided
       here, and the project's own (option `mdxComponents`) on top of them. */}

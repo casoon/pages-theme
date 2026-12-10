@@ -3,6 +3,7 @@ import config from 'virtual:casoon-pages/config';
 import type { MarkdownHeading } from 'astro';
 import type { DocsNavGroup } from '../lib/docs';
 import { pageLang, t } from '../lib/i18n';
+import { url } from '../lib/url';
 import Base from './Base.astro';
 
 interface Props {
@@ -13,9 +14,11 @@ interface Props {
   sourcePath: string;
   groups: DocsNavGroup[];
   headings: MarkdownHeading[];
+  /** Date of the last commit of the source file, if known. */
+  dateModified?: string;
 }
 
-const { id, title, description, sourcePath, groups, headings } = Astro.props;
+const { id, title, description, sourcePath, groups, headings, dateModified } = Astro.props;
 const flat = groups.flatMap((g) => g.items);
 const index = flat.findIndex((item) => item.id === id);
 const prev = index > 0 ? flat[index - 1] : undefined;
@@ -28,7 +31,16 @@ const editUrl = config.repo
   : '';
 ---
 
-<Base title={title} description={description}>
+<Base
+  title={title}
+  description={description}
+  article={{ dateModified }}
+  breadcrumbs={[
+    { name: config.name, href: url() },
+    ...(id === 'index' ? [] : [{ name: s.docs, href: url('docs/') }]),
+    { name: title },
+  ]}
+>
   <div class="docs">
     <aside class="sidebar">
       <nav aria-label={s.docsNav}>

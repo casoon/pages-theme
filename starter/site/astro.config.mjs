@@ -15,6 +15,7 @@ export default defineConfig({
       repo: 'casoon/runemark',
       version: '0.4.2',
       license: 'MIT',
+      casoon: { path: '/tool-engineering/', label: 'Tool Engineering' },
       packages: [
         { label: 'crates.io', href: 'https://crates.io/crates/runemark' },
         { label: 'npm', href: 'https://www.npmjs.com/package/@casoon/runemark' },
@@ -23,6 +24,7 @@ export default defineConfig({
       showcaseLayout: 'explorer',
       docsGroups: {
         'getting-started': 'Getting started',
+        guides: 'Guides',
         reference: 'Reference',
       },
     }),

@@ -1,10 +1,11 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { writeFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import mdx from '@astrojs/mdx';
 import type { AstroIntegration } from 'astro';
 import type { Lang } from './lib/i18n';
+import { gitLastModified } from './lib/lastmod';
 import { renderOgImage } from './lib/og';
 import { projectVersion } from './lib/version';
 
@@ -97,6 +98,11 @@ export interface CasoonPagesOptions {
    * project's own output, say. Same name as a theme component: the project's wins.
    */
   mdxComponents?: string;
+  /**
+   * The page on casoon.de that matches the project, linked in the footer next to the CASOON
+   * logo: `path` such as "/tool-engineering/", `label` its link text. Default: none.
+   */
+  casoon?: { path: string; label: string };
   /** Language of the theme's own UI strings and of `<html lang>`. Default: "en". */
   lang?: Lang;
   /** Lead paragraph of the showcase overview, instead of the theme's generic one. */
@@ -118,6 +124,7 @@ export interface ResolvedConfig
       | 'catalog'
       | 'useCases'
       | 'llms'
+      | 'casoon'
     >
   > {
   accent: { light: string; dark: string } | null;
@@ -136,6 +143,10 @@ export interface ResolvedConfig
   demoDe: string;
   /** True when `src/pages/de/demo.astro` exists so German pages stay in `/de/demo/`. */
   hasDeDemo: boolean;
+  /** Last commit date (ISO) of docs pages and CHANGELOG.md, keyed by path relative to the repository root. */
+  lastmod: Record<string, string>;
+  /** Matching page on casoon.de, or null for none. */
+  casoon: { path: string; label: string } | null;
   /** casoon.dev catalog slug, or an empty string when there is none. */
   catalog: string;
 }
@@ -149,12 +160,14 @@ export default function casoonPages(options: CasoonPagesOptions): AstroIntegrati
   let resolved: ResolvedConfig;
   /** Absolute URL of the site's base path, or null without `site`. */
   let site: URL | null = null;
+  /** The site's root folder (site/ in a project repository). */
+  let root = '';
   return {
     name: '@casoon/pages-theme',
     hooks: {
       'astro:config:setup': ({ config, updateConfig, injectRoute }) => {
         site = config.site ? new URL(config.base.replace(/\/?$/, '/'), config.site) : null;
-        const root = fileURLToPath(config.root);
+        root = fileURLToPath(config.root);
         const showcasePath =
           options.showcase === false
             ? null
@@ -220,9 +233,16 @@ export default function casoonPages(options: CasoonPagesOptions): AstroIntegrati
               : '',
           hasDeDemo: existsSync(resolve(root, 'src/pages/de/demo.astro')),
           nav: options.nav ?? [],
+          casoon: options.casoon ?? null,
           lang: options.lang ?? 'en',
           showcaseLead: options.showcaseLead ?? '',
+          lastmod: {},
         };
+        const repoRoot = resolve(root, '..');
+        resolved.lastmod = gitLastModified(repoRoot, [
+          resolved.docsDir,
+          ...(resolved.changelog ? [relative(repoRoot, resolved.changelog)] : []),
+        ]);
 
         const route = (pattern: string, file: string) =>
           injectRoute({ pattern, entrypoint: `@casoon/pages-theme/routes/${file}` });
@@ -277,17 +297,49 @@ export default function casoonPages(options: CasoonPagesOptions): AstroIntegrati
         });
       },
       // Sitemap and OG image (unless the project brings its own) need absolute URLs, so both depend on `site`.
-      'astro:build:done': async ({ dir, pages }) => {
+      'astro:build:done': async ({ dir, pages, logger }) => {
+        // Starter content carries TODO(content) where it still has to be filled or removed.
+        const placeholders = [resolve(root, 'src'), resolve(root, '..', resolved.docsDir)]
+          .filter((folder) => existsSync(folder))
+          .flatMap((folder) =>
+            readdirSync(folder, { recursive: true, encoding: 'utf8' })
+              .filter((file) => /\.(astro|ts|md|mdx)$/.test(file))
+              .map((file) => resolve(folder, file))
+          )
+          .filter((file) => readFileSync(file, 'utf8').includes('TODO(content)'));
+        if (placeholders.length > 0) {
+          logger.warn(
+            `TODO(content) left in ${placeholders.length} file(s); fill or remove:\n` +
+              placeholders.map((file) => `  ${relative(root, file)}`).join('\n')
+          );
+        }
         const base = site;
         if (!base) return;
         // A project that writes its own sitemap keeps it: this one is the fallback, not the
         // authority. It only sees that file when the project's integration is listed first.
         const sitemap = new URL('sitemap.xml', dir);
         if (!existsSync(sitemap)) {
+          // Site path of each dated file: docs/<id>/ as the glob loader names it, and changelog/.
+          const modified = new Map<string, string>();
+          for (const [file, date] of Object.entries(resolved.lastmod)) {
+            if (file.startsWith(`${resolved.docsDir}/`)) {
+              const id = file
+                .slice(resolved.docsDir.length + 1)
+                .replace(/\.mdx?$/, '')
+                .replace(/(^|\/)index$/, '')
+                .toLowerCase();
+              modified.set(id ? `docs/${id}/` : 'docs/', date);
+            } else {
+              modified.set('changelog/', date);
+            }
+          }
           const urls = pages
             .map((page) => page.pathname)
             .filter((pathname) => pathname !== '404/')
-            .map((pathname) => `  <url><loc>${new URL(pathname, base).href}</loc></url>`);
+            .map((pathname) => {
+              const lastmod = modified.get(pathname);
+              return `  <url><loc>${new URL(pathname, base).href}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`;
+            });
           await writeFile(
             sitemap,
             '<?xml version="1.0" encoding="UTF-8"?>\n' +

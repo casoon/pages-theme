@@ -17,9 +17,20 @@ interface Props {
   lang?: Lang;
   /** Alternate language versions of this page (emits `hreflang` links and a header switch). */
   alternates?: { lang: Lang; href: string }[];
+  /** Mark the page up as a `TechArticle` of the project, with the date of its last change. */
+  article?: { dateModified?: string };
+  /** Path to this page for `BreadcrumbList` JSON-LD: site-internal hrefs, the last one may omit it. */
+  breadcrumbs?: { name: string; href?: string }[];
 }
 
-const { title, description = config.description, lang = config.lang, alternates } = Astro.props;
+const {
+  title,
+  description = config.description,
+  lang = config.lang,
+  alternates,
+  article,
+  breadcrumbs,
+} = Astro.props;
 // Theme components rendered inside this page read it (pageLang), so their own strings match.
 setPageLang(Astro.locals, lang);
 const s = t(lang);
@@ -43,11 +54,13 @@ const accentCss = config.accent
 const ogLocale = lang === 'de' ? 'de_DE' : 'en_US';
 const defaultAlt = alternates?.find((a) => a.lang === config.lang) ?? alternates?.[0];
 
-const structuredData = {
-  '@context': 'https://schema.org',
+const softwareId = home && `${home}#software`;
+const software = {
   '@type': 'SoftwareSourceCode',
+  ...(softwareId && { '@id': softwareId }),
   name: config.name,
-  description,
+  // On an article the page describes itself; the project keeps its own description.
+  description: article ? config.description : description,
   inLanguage: lang,
   ...(home && { url: home }),
   ...(sameAs.length > 0 && { sameAs }),
@@ -56,8 +69,42 @@ const structuredData = {
   ...(config.version && { version: config.version }),
   // Same ids as on casoon.de, so the project is attributed to that person and company.
   author: { '@type': 'Person', '@id': PERSON_ID, name: 'Jörn Seidel', url: AUTHOR_URL },
-  publisher: { '@type': 'Organization', '@id': ORGANIZATION_ID, name: 'CASOON', url: CASOON_URL },
+  publisher: {
+    '@type': 'Organization',
+    '@id': ORGANIZATION_ID,
+    name: 'CASOON',
+    url: CASOON_URL,
+    logo: `${CASOON_URL}logo.png`,
+    sameAs: ['https://github.com/casoon', 'https://casoon.dev/'],
+  },
 };
+
+const graph: object[] = [software];
+if (article) {
+  graph.unshift({
+    '@type': 'TechArticle',
+    headline: title ?? config.name,
+    description,
+    inLanguage: lang,
+    ...(canonical && { url: canonical }),
+    ...(article.dateModified && { dateModified: article.dateModified }),
+    author: { '@id': PERSON_ID },
+    publisher: { '@id': ORGANIZATION_ID },
+    ...(softwareId && { isPartOf: { '@id': softwareId } }),
+  });
+}
+if (breadcrumbs && Astro.site) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((crumb, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: crumb.name,
+      ...(crumb.href && { item: new URL(crumb.href, Astro.site).href }),
+    })),
+  });
+}
+const structuredData = { '@context': 'https://schema.org', '@graph': graph };
 ---
 
 <!doctype html>
@@ -79,7 +126,12 @@ const structuredData = {
         <link rel="alternate" hreflang="x-default" href={new URL(defaultAlt.href, Astro.site).href} />
       )
     }
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    {
+      article?.dateModified && (
+        <meta property="article:modified_time" content={article.dateModified} />
+      )
+    }
     <meta property="og:site_name" content={config.name} />
     <meta property="og:locale" content={ogLocale} />
     {

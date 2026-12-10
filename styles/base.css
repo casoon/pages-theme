@@ -72,6 +72,7 @@ samp {
 }
 
 .visually-hidden {
+  /* biome-ignore lint/complexity/noImportantStyles: must win over component positioning */
   position: absolute !important;
   width: 1px;
   height: 1px;
@@ -100,8 +101,11 @@ samp {
 
 @media (prefers-reduced-motion: reduce) {
   * {
+    /* biome-ignore lint/complexity/noImportantStyles: reduced motion must override every component */
     transition: none !important;
+    /* biome-ignore lint/complexity/noImportantStyles: reduced motion must override every component */
     animation: none !important;
+    /* biome-ignore lint/complexity/noImportantStyles: reduced motion must override every component */
     scroll-behavior: auto !important;
   }
 }

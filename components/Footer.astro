@@ -41,9 +41,17 @@ const packageLinks = [
       <span class="by">
         <a href={CASOON_URL}>
           <img class="logo-light" src={logo.src} width="104" height="28" alt="CASOON" />
-          <img class="logo-dark" src={logoDark.src} width="104" height="28" alt="CASOON" />
+          <img class="logo-dark" src={logoDark.src} width="104" height="28" alt="" />
           <span>{s.footerBy}</span>
         </a>
+        {
+          config.casoon && (
+            <>
+              <span aria-hidden="true">·</span>
+              <a href={new URL(config.casoon.path, CASOON_URL).href}>{config.casoon.label}</a>
+            </>
+          )
+        }
         <span aria-hidden="true">·</span>
         <a href={AUTHOR_URL}>Jörn Seidel</a>
       </span>
