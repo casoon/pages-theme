@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Rolls the latest @casoon/pages-theme from npm out to project repos in one go. Each repo is
 # handled in a temporary worktree on origin/<branch>, so local work in the clone is never touched:
-# pnpm add, drop a leftover vendored copy, build, type-check, changelog line, commit of site/
-# (+ CHANGELOG.md, + the root lockfile of a workspace site).
+# pnpm add, drop a leftover vendored copy, full-history checkout in pages.yml, build, type-check,
+# changelog line, commit of site/ (+ CHANGELOG.md, pages.yml, the root lockfile of a workspace site).
 #
 #   scripts/rollout.sh [--push] [repo ...]   all project repos when none are given;
 #                                            without --push nothing leaves the machine
@@ -97,6 +97,29 @@ roll() {
       fs.writeFileSync(file, text);
     ' "$wt/site/tsconfig.json"
   fi
+  # The theme dates docs pages from git; a shallow checkout (the default) gives no dates.
+  local workflow="$wt/.github/workflows/pages.yml"
+  if [[ -f "$workflow" ]] && ! grep -q 'fetch-depth' "$workflow"; then
+    python3 - "$workflow" <<'PY'
+import re, sys
+path = sys.argv[1]
+lines = open(path).read().split("\n")
+out, i = [], 0
+while i < len(lines):
+    out.append(lines[i])
+    m = re.match(r"^(\s*)- uses: actions/checkout@", lines[i])
+    if m:
+        indent = m.group(1) + "  "
+        if i + 1 < len(lines) and lines[i + 1].strip() == "with:":
+            i += 1
+            out.append(lines[i])
+        else:
+            out.append(indent + "with:")
+        out.append(indent + "  fetch-depth: 0")
+    i += 1
+open(path, "w").write("\n".join(out))
+PY
+  fi
   if $in_workspace; then
     # The root build comes first (packages the site renders with); it may or may not include
     # the site itself (castwright: pnpm -r build; liveaudit: only the inspector).
@@ -156,6 +179,7 @@ EOF
   done
   local files=(site)
   [[ -f "$wt/CHANGELOG.md" ]] && files+=(CHANGELOG.md)
+  [[ -f "$workflow" ]] && files+=(.github/workflows/pages.yml)
   $in_workspace && files+=(pnpm-lock.yaml)
   git -C "$wt" add "${files[@]}" >>"$log" 2>&1
   if git -C "$wt" diff --cached --quiet; then
