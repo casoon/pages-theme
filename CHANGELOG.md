@@ -6,6 +6,8 @@ site renders.
 
 ## [Unreleased]
 
+## [0.27.0] - 2026-12-10
+
 ### Added
 
 - **Build:** a warning lists the files under `src/` and `docs/` that still contain `TODO(content)`, the marker of starter content to fill or remove.
@@ -17,6 +19,7 @@ site renders.
 
 ### Fixed
 
+- **Badge:** `tone="soft"` has an opaque background, so its text keeps 4.5:1 on the sand ground of the `Hero` too.
 - **Footer:** the dark-theme CASOON logo has an empty `alt`, so the link to casoon.de reads "CASOON A CASOON project" instead of naming CASOON twice.
 
 ## [0.26.0] - 2026-12-09

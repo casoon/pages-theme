@@ -40,7 +40,8 @@ const { tone = 'muted' } = Astro.props;
   }
   .soft {
     border-color: color-mix(in srgb, var(--accent) 35%, transparent);
-    background: var(--accent-soft);
+    /* Opaque, so the contrast does not depend on the ground (Hero sand, bands). */
+    background: color-mix(in srgb, var(--accent) 10%, var(--surface));
     color: var(--accent);
   }
 </style>
