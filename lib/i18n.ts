@@ -36,6 +36,8 @@ const en = {
   allExamples: 'All examples',
   featuresHeading: 'What it does',
   overview: 'Overview',
+  packageCount: (n: number) => (n === 1 ? '1 package' : `${n} packages`),
+  packageUse: 'Use it for',
   quickstartTitle: 'Quickstart',
   quickstartLead:
     'From install to a first result. The full walkthrough lives in the documentation.',
@@ -111,6 +113,8 @@ const de: Strings = {
   allExamples: 'Alle Beispiele',
   featuresHeading: 'Was es kann',
   overview: 'Überblick',
+  packageCount: (n: number) => (n === 1 ? '1 Paket' : `${n} Pakete`),
+  packageUse: 'Einsatz',
   quickstartTitle: 'Schnellstart',
   quickstartLead:
     'Von der Installation zum ersten Ergebnis. Die ausführliche Anleitung steht in der Dokumentation.',

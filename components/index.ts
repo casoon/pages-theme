@@ -26,6 +26,7 @@ export { default as Integrations } from './Integrations.astro';
 export { default as Keymap } from './Keymap.astro';
 export { default as LinkList } from './LinkList.astro';
 export { default as LinkRow } from './LinkRow.astro';
+export { default as PackageCatalog } from './PackageCatalog.astro';
 export { default as Quickstart } from './Quickstart.astro';
 export { default as ReleaseHighlights } from './ReleaseHighlights.astro';
 export { default as Section } from './Section.astro';

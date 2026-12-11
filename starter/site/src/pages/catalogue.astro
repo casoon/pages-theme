@@ -22,6 +22,7 @@ import {
   Install,
   Integrations,
   Keymap,
+  PackageCatalog,
   Quickstart,
   ReleaseHighlights,
   Section,
@@ -187,6 +188,48 @@ fn main() -> anyhow::Result<()> {
       <Terminal ansi={report} />
     </BuildOutput>
   </div>
+
+  <Section title="All packages" lead="Each package on its own, grouped by what it is for.">
+    <PackageCatalog
+      groups={[
+        {
+          title: 'Rendering',
+          id: 'rendering',
+          body: 'Turn captured output into HTML.',
+          packages: [
+            {
+              name: 'runemark',
+              purpose: 'Converts ANSI escape sequences to HTML with `<span>` classes.',
+              use: 'a page from CI logs',
+              href: url('docs/'),
+              registries: [
+                { label: 'crates.io', href: 'https://crates.io/crates/runemark' },
+                { label: 'npm', href: 'https://www.npmjs.com/package/runemark' },
+              ],
+            },
+            {
+              name: 'runemark-cli',
+              purpose: 'Reads a log from stdin and writes a standalone HTML file.',
+              href: url('docs/'),
+              registries: [{ label: 'crates.io', href: 'https://crates.io/crates/runemark-cli' }],
+            },
+          ],
+        },
+        {
+          title: 'Parsing',
+          id: 'parsing',
+          body: 'Usable without the renderer.',
+          packages: [
+            {
+              name: 'runemark-ansi',
+              purpose: 'Tokenizes SGR and OSC 8 sequences, nothing else.',
+              use: 'your own output format',
+            },
+          ],
+        },
+      ]}
+    />
+  </Section>
 
   <Integrations
     heading="Renders the colored output of"

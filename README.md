@@ -165,6 +165,7 @@ Import from `@casoon/pages-theme/components` in `.astro` files; available direct
 | `VideoEmbed` | YouTube video as a facade: a local poster with a play mark, linked to the video (and `list`) on YouTube; no request to YouTube until the visitor follows the link, no script; fills its container like `Figure` |
 | `SpecList` | Term/value rows over the full width between hairlines (`<dl>`), for the data sheet of a page |
 | `Flow` | 3–5 stages from input to result, each with its artifact (`index.md`, `dist/`) in a mono chip |
+| `PackageCatalog` | Every package of a monorepo, grouped by purpose: group title, sentence and count beside cards with name (linked to its docs), registry links, what it does and when to use it; group `id`s are `AnchorGrid` targets |
 | `Integrations` | Grid of what the project plugs into: icon tile, name, category |
 | `FileSet` | The files a run produced: `tabs`, `grid` or `rail` view |
 | `BuildOutput` | One real build output on the start page |

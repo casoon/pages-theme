@@ -6,6 +6,10 @@ site renders.
 
 ## [Unreleased]
 
+### Added
+
+- **PackageCatalog:** every package of a multi-package project on the start page, grouped by purpose, each with its docs link, registry links, what it does and when to reach for it.
+
 ## [0.27.0] - 2026-12-10
 
 ### Added
