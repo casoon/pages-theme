@@ -6,6 +6,14 @@ site renders.
 
 ## [Unreleased]
 
+### Added
+
+- **Chapter:** opener of a chapter on a long start page, with a large number, a display title, a lead and anchor links to what the chapter covers.
+- **Band:** a full-width ground (`sand`, `sunken`, `invert`) around one or more sections.
+- **Statement:** one large sentence on its own, a pause between dense sections.
+- **Section:** `width="full"` runs the slot edge to edge, for one large picture.
+- **Split:** `media="wide"` gives the medium about two thirds of the row.
+
 ## [0.28.0] - 2026-12-12
 
 ### Added

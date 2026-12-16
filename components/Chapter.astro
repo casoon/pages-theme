@@ -1,0 +1,182 @@
+---
+/**
+ * The opener of a chapter on a long start page: a hairline across the wide column, a very large
+ * number, the title as a display `h2`, an optional lead and a row of anchor links to what the
+ * chapter covers (a mini table of contents). Clearly bigger than a `Section` heading, so a long
+ * page reads as a few chapters ("Create", "Organise", "Control") instead of one stack of
+ * sections. `sand` and `invert` wrap it in a `Band` with a full-width ground. `lead` takes the
+ * changelog's inline Markdown subset. Carries space below itself only.
+ */
+import { inlineMarkdown } from '../lib/changelog';
+import Band from './Band.astro';
+
+interface Props {
+  title: string;
+  /** Large mono number in the accent colour, such as "01". Without it the title spans the row. */
+  number?: string;
+  eyebrow?: string;
+  /** Inline Markdown. */
+  lead?: string;
+  /** Anchor for links to the chapter. */
+  id?: string;
+  /** What the chapter covers: a row of anchor links, a mini table of contents. */
+  items?: { label: string; href: string }[];
+  /** Ground: `plain` (page background, default), `sand` or `invert` (full-width band). */
+  tone?: 'plain' | 'sand' | 'invert';
+}
+
+const { title, number, eyebrow, lead, id, items, tone = 'plain' } = Astro.props;
+const banded = tone !== 'plain';
+---
+
+{
+  banded ? (
+    <Band tone={tone as 'sand' | 'invert'} id={id}>
+      <section class:list={['chapter', number && 'has-number']}>
+        {number && <p class="number" aria-hidden="true">{number}</p>}
+        <div class="body">
+          {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+          <h2>{title}</h2>
+          {lead && <p class="lead" set:html={inlineMarkdown(lead)} />}
+          {
+            items && items.length > 0 && (
+              <ul class="items">
+                {items.map((item) => (
+                  <li>
+                    <a href={item.href}>{item.label}</a>
+                  </li>
+                ))}
+              </ul>
+            )
+          }
+        </div>
+      </section>
+    </Band>
+  ) : (
+    <section id={id} class:list={['chapter', number && 'has-number']}>
+      {number && <p class="number" aria-hidden="true">{number}</p>}
+      <div class="body">
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        <h2>{title}</h2>
+        {lead && <p class="lead" set:html={inlineMarkdown(lead)} />}
+        {
+          items && items.length > 0 && (
+            <ul class="items">
+              {items.map((item) => (
+                <li>
+                  <a href={item.href}>{item.label}</a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .chapter {
+    display: grid;
+    gap: 24px 48px;
+    max-width: var(--max-wide);
+    margin: 0 auto;
+    padding: 28px var(--gutter) var(--section-y);
+    box-sizing: border-box;
+    position: relative;
+  }
+  /* The hairline spans the column inside the gutter. */
+  .chapter::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: var(--gutter);
+    right: var(--gutter);
+    border-top: 1px solid var(--border-strong);
+  }
+  .number {
+    margin: 0;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: clamp(64px, 10vw, 140px);
+    font-weight: 500;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+  }
+  .body {
+    min-width: 0;
+  }
+  .eyebrow {
+    margin: 0 0 16px;
+    color: var(--heading);
+    font-size: 14px;
+    text-transform: uppercase;
+  }
+  h2 {
+    margin: 0 0 24px;
+    color: var(--heading);
+    font-size: clamp(40px, 6vw, 76px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+  .lead {
+    max-width: 56ch;
+    margin: 0 0 28px;
+    color: var(--text);
+    font-size: clamp(18px, 1.6vw, 20px);
+    line-height: 1.6;
+  }
+  .lead :global(strong) {
+    color: var(--heading);
+    font-weight: 600;
+  }
+  .lead :global(code) {
+    padding: 1px 5px;
+    border-radius: 5px;
+    background: var(--code-bg);
+    font-size: 0.9em;
+  }
+  .lead :global(a) {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    text-decoration-thickness: 1px;
+  }
+  .items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+  }
+  .items li {
+    padding-right: 16px;
+    margin-right: 16px;
+    border-right: 1px solid var(--border-strong);
+    line-height: 1.2;
+  }
+  .items li:last-child {
+    margin-right: 0;
+    padding-right: 0;
+    border-right: 0;
+  }
+  .items a {
+    color: var(--heading);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .items a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (min-width: 800px) {
+    .has-number {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+    }
+  }
+</style>

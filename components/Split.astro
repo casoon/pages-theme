@@ -5,6 +5,8 @@
  * medium on the left; the DOM order stays text first, so on a narrow screen the text leads.
  * `lead`, `note` and `points` take the changelog's inline Markdown subset. `numbered` sets the
  * points as 1/2/3 (they can match `marks` of a `CodeBlock` in the slot) instead of ticks.
+ * `media="wide"` gives the medium the larger share, for a picture or a video that should carry
+ * the row; a code block can sit small beneath it in the same slot.
  */
 import { inlineMarkdown } from '../lib/changelog';
 import LinkRow from './LinkRow.astro';
@@ -21,6 +23,8 @@ interface Props {
   reverse?: boolean;
   /** Vertical alignment of text and medium: `center` (default) or `start` for a tall medium. */
   align?: 'center' | 'start';
+  /** Share of the medium: `balanced` (default) or `wide`, about two thirds of the row. */
+  media?: 'balanced' | 'wide';
 }
 
 const {
@@ -34,11 +38,19 @@ const {
   links,
   reverse = false,
   align = 'center',
+  media = 'balanced',
 } = Astro.props;
 const List = numbered ? 'ol' : 'ul';
 ---
 
-<section class:list={['split', reverse && 'reverse', align === 'start' && 'align-start']}>
+<section
+  class:list={[
+    'split',
+    reverse && 'reverse',
+    align === 'start' && 'align-start',
+    media === 'wide' && 'media-wide',
+  ]}
+>
   <div class="text">
     {
       (index || eyebrow) && (
@@ -99,6 +111,14 @@ const List = numbered ? 'ol' : 'ul';
   .media {
     flex: 1.15 1 460px;
     min-width: 0;
+  }
+  .media-wide .text {
+    flex: 1 1 300px;
+  }
+  .media-wide .media {
+    display: grid;
+    gap: 20px;
+    flex: 2 1 560px;
   }
   .eyebrow {
     display: flex;

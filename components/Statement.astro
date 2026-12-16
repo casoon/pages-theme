@@ -1,0 +1,121 @@
+---
+/**
+ * A pause: one large sentence on its own, with air around it, to reset focus between dense
+ * sections of a long start page. `**strong**` parts take the accent colour. `text` and `note`
+ * take the changelog's inline Markdown subset. `sand` and `invert` wrap it in a `Band` with a
+ * full-width ground. Carries space below itself only.
+ */
+import { inlineMarkdown } from '../lib/changelog';
+import Band from './Band.astro';
+import LinkRow from './LinkRow.astro';
+
+interface Props {
+  /** The sentence. Inline Markdown; `**strong**` parts get the accent colour. */
+  text: string;
+  /** Small line below, such as a source or context. Inline Markdown. */
+  note?: string;
+  links?: { label: string; href: string }[];
+  /** Alignment of text, bar and links: `start` (default) or `center`. */
+  align?: 'start' | 'center';
+  /** Ground: `plain` (page background, default), `sand` or `invert` (full-width band). */
+  tone?: 'plain' | 'sand' | 'invert';
+  /** Anchor for links to the statement. */
+  id?: string;
+}
+
+const { text, note, links, align = 'start', tone = 'plain', id } = Astro.props;
+const banded = tone !== 'plain';
+---
+
+{
+  banded ? (
+    <Band tone={tone as 'sand' | 'invert'} id={id}>
+      <div class:list={['statement', align === 'center' && 'is-center']}>
+        <span class="bar" aria-hidden="true" />
+        <p class="text" set:html={inlineMarkdown(text)} />
+        {note && <p class="note" set:html={inlineMarkdown(note)} />}
+        {links && links.length > 0 && <div class="links"><LinkRow links={links} /></div>}
+      </div>
+    </Band>
+  ) : (
+    <div id={id} class:list={['statement', align === 'center' && 'is-center']}>
+      <span class="bar" aria-hidden="true" />
+      <p class="text" set:html={inlineMarkdown(text)} />
+      {note && <p class="note" set:html={inlineMarkdown(note)} />}
+      {links && links.length > 0 && <div class="links"><LinkRow links={links} /></div>}
+    </div>
+  )
+}
+
+<style>
+  .statement {
+    max-width: var(--max-wide);
+    margin: 0 auto;
+    padding: clamp(24px, 4vw, 56px) var(--gutter) var(--section-y);
+    box-sizing: border-box;
+  }
+  .bar {
+    display: block;
+    width: 48px;
+    height: 3px;
+    margin: 0 0 28px;
+    background: var(--accent-fill);
+  }
+  .text {
+    max-width: 24ch;
+    margin: 0;
+    color: var(--heading);
+    font-size: clamp(28px, 4.2vw, 52px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  .text :global(strong) {
+    color: var(--accent);
+    font-weight: inherit;
+  }
+  .text :global(code) {
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: var(--code-bg);
+    font-size: 0.8em;
+  }
+  .text :global(a),
+  .note :global(a) {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+  .note {
+    margin: 24px 0 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .note :global(strong) {
+    color: var(--heading);
+    font-weight: 600;
+  }
+  .note :global(code) {
+    padding: 1px 5px;
+    border-radius: 5px;
+    background: var(--code-bg);
+    font-size: 0.9em;
+  }
+  .links {
+    margin-top: 28px;
+  }
+  .is-center {
+    text-align: center;
+  }
+  .is-center .bar {
+    margin-inline: auto;
+  }
+  .is-center .text {
+    margin-inline: auto;
+  }
+  .is-center .links :global(.links) {
+    justify-content: center;
+  }
+</style>
