@@ -23,7 +23,7 @@ const { type = 'note', title = TITLES[type] } = Astro.props;
     border: 1px solid var(--border);
     border-left-width: 3px;
     border-radius: 4px 12px 12px 4px;
-    font-size: 14.5px;
+    font-size: var(--text-sm);
   }
   .note {
     border-left-color: var(--accent);

@@ -36,9 +36,9 @@ const { items, layout = 'grid', label } = Astro.props;
 
 <style>
   .facts {
-    max-width: var(--max);
+    max-width: var(--max-wide);
     margin: 0 auto;
-    padding: 0 24px var(--section-y);
+    padding: 0 var(--gutter) var(--section-y);
   }
   dl {
     margin: 0;
@@ -68,13 +68,14 @@ const { items, layout = 'grid', label } = Astro.props;
     margin: 0 0 14px;
     color: var(--heading);
     font-size: clamp(34px, 3.4vw, 46px);
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    font-family: var(--font-display);
+    font-weight: var(--h-weight);
+    letter-spacing: var(--h-tracking);
     line-height: 1;
   }
   .is-grid dt {
     color: var(--muted);
-    font-size: 13px;
+    font-size: var(--text-sm);
     letter-spacing: 0.04em;
     line-height: 1.5;
     text-transform: uppercase;
@@ -100,7 +101,7 @@ const { items, layout = 'grid', label } = Astro.props;
   }
   .is-list dt {
     color: var(--muted);
-    font-size: 14.5px;
+    font-size: var(--text-sm);
   }
   .is-list dd {
     margin: 0;

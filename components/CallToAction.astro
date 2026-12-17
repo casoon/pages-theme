@@ -33,8 +33,9 @@ const { title, href, label } = Astro.props;
     text-wrap: balance;
     color: #fff;
     font-size: clamp(40px, 6vw, 70px);
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    font-family: var(--font-display);
+    font-weight: var(--h-weight);
+    letter-spacing: var(--h-tracking);
     line-height: 1;
   }
   .btn {
@@ -44,10 +45,10 @@ const { title, href, label } = Astro.props;
     min-height: 60px;
     padding: 0 25px;
     overflow: hidden;
-    border-radius: 30px;
-    background: linear-gradient(180deg, #383532 0%, #11100e 25%, #11100e 100%);
+    border-radius: 999px;
+    background: #0c0d14;
     color: #fff;
-    font-size: 17px;
+    font-size: var(--text-base);
     font-weight: 500;
   }
   .btn:hover {

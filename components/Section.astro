@@ -17,7 +17,8 @@ interface Props {
   /**
    * Content width: `default` (the theme's `--max`), `narrow` (a reading column), `wide`, or
    * `full`: the heading stays in the wide column, the slot runs edge to edge — a pause for one
-   * large image (a `Figure` loses its frame there, its caption keeps the column's padding).
+   * large image (a `Figure`'s frame becomes a full-width ground, the picture and the caption
+   * keep the wide column).
    */
   width?: 'default' | 'narrow' | 'wide' | 'full';
   /** Heading level: `section` (default) or the smaller `sub`. */
@@ -51,12 +52,12 @@ const { title, lead, eyebrow, id, width = 'default', size = 'section', links } =
 
 <style>
   .section {
-    max-width: var(--max);
+    max-width: var(--max-wide);
     margin: 0 auto;
-    padding: 0 24px var(--section-y);
+    padding: 0 var(--gutter) var(--section-y);
   }
   .is-narrow {
-    max-width: calc(760px + 48px);
+    max-width: calc(760px + 2 * var(--gutter));
   }
   .is-wide {
     max-width: var(--max-wide);
@@ -75,9 +76,16 @@ const { title, lead, eyebrow, id, width = 'default', size = 'section', links } =
     padding-inline: var(--gutter);
   }
   .is-full .body > :global(.figure .frame) {
+    padding: clamp(24px, 4vw, 48px) var(--gutter);
     border-inline: 0;
     border-radius: 0;
     box-shadow: none;
+  }
+  /* The ground runs edge to edge; the picture keeps the wide column, so it never grows past
+     the content width. */
+  .is-full .body > :global(.figure .frame > *) {
+    max-width: calc(var(--max-wide) - 2 * var(--gutter));
+    margin-inline: auto;
   }
   .is-full .body > :global(.figure figcaption) {
     max-width: var(--max-wide);
@@ -95,22 +103,23 @@ const { title, lead, eyebrow, id, width = 'default', size = 'section', links } =
   .eyebrow {
     margin: 0 0 16px;
     color: var(--heading);
-    font-size: 14px;
+    font-size: var(--text-sm);
     text-transform: uppercase;
   }
   h2 {
     margin: 0;
     color: var(--heading);
     font-size: var(--h-size, var(--h-section));
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    font-family: var(--font-display);
+    font-weight: var(--h-weight);
+    letter-spacing: var(--h-tracking);
     line-height: 1.1;
     text-wrap: balance;
   }
   .lead {
     max-width: 62ch;
     margin: 16px 0 0;
-    font-size: 18px;
+    font-size: var(--text-base);
     line-height: 1.65;
   }
   .lead :global(strong) {

@@ -1,0 +1,132 @@
+---
+/**
+ * A picture of what the project does, drawn as dots on a square grid in the theme's colours.
+ * A layer is either a dot map (`map`: one character per dot, `#` heading colour, `.` muted,
+ * `*` accent, space none; every line is a row) or a picture file (`src`: PNG, WebP or SVG with
+ * transparency inside the site folder, e.g. from `imgen layers`), sampled onto the grid at build
+ * time: a covered cell becomes a dot, dark pixels the heading colour, light ones muted, reddish
+ * ones the accent. The grid is as wide as the longest map line, else `cols`. Layers stack back to front; `depth` 0 stays put, 1 moves most when the pointer moves
+ * over the page or the page scrolls (the theme's own script; still under reduced motion and
+ * without script).
+ */
+import { resolve } from 'node:path';
+import sharp from 'sharp';
+
+interface Props {
+  /** What the picture shows, for screen readers. */
+  alt: string;
+  layers: ({ map: string; depth?: number } | { src: string; depth?: number })[];
+  /** Dots across. Default 64. */
+  cols?: number;
+}
+
+const { alt, layers } = Astro.props;
+const mapRows = (map: string) => map.replace(/^\n|\n$/g, '').split('\n');
+const cols =
+  Math.max(0, ...layers.flatMap((l) => ('map' in l ? mapRows(l.map).map((r) => r.length) : []))) ||
+  (Astro.props.cols ?? 64);
+const TONES: Record<string, Dot['tone']> = { '#': 'ink', '.': 'soft', '*': 'accent' };
+const PITCH = 10;
+
+type Dot = { x: number; y: number; r: number; tone: 'ink' | 'soft' | 'accent' };
+const sampled = await Promise.all(
+  layers.map(async (layer) => {
+    const depth = layer.depth ?? 0;
+    if ('map' in layer) {
+      const rows = mapRows(layer.map);
+      const dots: Dot[] = [];
+      rows.forEach((row, y) => {
+        [...row].forEach((ch, x) => {
+          const tone = TONES[ch];
+          if (tone)
+            dots.push({
+              x: x * PITCH + PITCH / 2,
+              y: y * PITCH + PITCH / 2,
+              r: PITCH * 0.36,
+              tone,
+            });
+        });
+      });
+      return { depth, rows: rows.length, dots };
+    }
+    const image = sharp(resolve(process.cwd(), layer.src));
+    const { width = 1, height = 1 } = await image.metadata();
+    const rows = Math.round((cols * height) / width);
+    const { data } = await image
+      .ensureAlpha()
+      .resize(cols, rows, { fit: 'fill', kernel: 'linear' })
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    const dots: Dot[] = [];
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < cols; x++) {
+        const i = (y * cols + x) * 4;
+        const [r, g, b, a] = [data[i], data[i + 1], data[i + 2], data[i + 3] / 255];
+        if (a < 0.16) continue;
+        const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+        const tone = r - g > 45 && r - b > 45 ? 'accent' : lum < 0.5 ? 'ink' : 'soft';
+        dots.push({
+          x: x * PITCH + PITCH / 2,
+          y: y * PITCH + PITCH / 2,
+          r: PITCH * (0.26 + 0.14 * Math.min(1, a * 1.4)),
+          tone,
+        });
+      }
+    }
+    return { depth, rows, dots };
+  })
+);
+const rows = Math.max(...sampled.map((l) => l.rows));
+---
+
+<div class="dot-art" data-dot-art>
+  <svg viewBox={`0 0 ${cols * PITCH} ${rows * PITCH}`} role="img" aria-label={alt}>
+    {
+      sampled.map((layer) => (
+        <g style={`--depth: ${layer.depth}`}>
+          {layer.dots.map((d) => (
+            <circle class={d.tone} cx={d.x} cy={d.y} r={d.r.toFixed(2)} />
+          ))}
+        </g>
+      ))
+    }
+  </svg>
+</div>
+
+<style>
+  .dot-art {
+    --mx: 0;
+    --my: 0;
+    --sy: 0;
+    perspective: 1200px;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    transform: rotateX(calc(var(--my) * -6deg)) rotateY(calc(var(--mx) * 8deg));
+  }
+  g {
+    translate: calc(var(--mx) * var(--depth) * 56px)
+      calc(var(--my) * var(--depth) * 32px + var(--sy) * var(--depth) * -90px);
+  }
+  .ink {
+    fill: var(--heading);
+  }
+  .soft {
+    fill: var(--muted);
+    opacity: 0.55;
+  }
+  .accent {
+    fill: #b8432b;
+  }
+  :global([data-theme='dark']) .accent {
+    fill: #e07a5f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .accent {
+      fill: #e07a5f;
+    }
+  }
+</style>

@@ -72,12 +72,12 @@ const arrow = 'M12 2v22M5 17l7 7 7-7';
   }
   .start-title {
     margin: 0;
-    font-size: 17px;
+    font-size: var(--text-base);
     font-weight: 600;
   }
   .start-body {
     margin: 0;
-    font-size: 14px;
+    font-size: var(--text-sm);
   }
   .arrows {
     display: grid;
@@ -106,18 +106,18 @@ const arrow = 'M12 2v22M5 17l7 7 7-7';
   .label {
     color: var(--muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--text-xs);
     letter-spacing: 0.06em;
     text-transform: uppercase;
   }
   .title {
     color: var(--heading);
-    font-size: 18px;
+    font-size: var(--text-base);
     font-weight: 600;
     line-height: 1.25;
   }
   .body {
-    font-size: 14px;
+    font-size: var(--text-sm);
     line-height: 1.45;
   }
   .result {
@@ -129,7 +129,7 @@ const arrow = 'M12 2v22M5 17l7 7 7-7';
     border-radius: var(--r-step);
     background: var(--accent-fill);
     color: #fff;
-    font-size: 15px;
+    font-size: var(--text-md);
     font-weight: 500;
     line-height: 1.4;
   }

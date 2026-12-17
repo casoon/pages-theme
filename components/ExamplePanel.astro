@@ -70,17 +70,17 @@ const outputKind = example.output.kind ?? 'terminal';
   h3 {
     margin: 0;
     color: var(--heading);
-    font-size: 16px;
+    font-size: var(--text-md);
     font-weight: 600;
   }
   .file {
     color: var(--muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--text-xs);
   }
   header a {
     margin-left: auto;
-    font-size: 13.5px;
+    font-size: var(--text-sm);
   }
   .grid {
     display: grid;
@@ -102,7 +102,7 @@ const outputKind = example.output.kind ?? 'terminal';
     max-height: none;
     margin: 0;
     overflow: auto;
-    font-size: 12.5px;
+    font-size: var(--text-xs);
   }
   @container (max-width: 579px) {
     .input {
@@ -130,7 +130,7 @@ const outputKind = example.output.kind ?? 'terminal';
     margin: 0;
     padding: 18px;
     overflow: auto;
-    font-size: 12.5px;
+    font-size: var(--text-xs);
     line-height: 1.8;
   }
   .tags {
@@ -148,6 +148,6 @@ const outputKind = example.output.kind ?? 'terminal';
     border-radius: 6px;
     color: var(--muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--text-xs);
   }
 </style>

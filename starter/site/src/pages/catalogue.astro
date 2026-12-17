@@ -8,6 +8,7 @@ import {
   Badges,
   Band,
   BarCompare,
+  Bento,
   BuildOutput,
   CallToAction,
   Chapter,
@@ -26,6 +27,7 @@ import {
   Keymap,
   PackageCatalog,
   Quickstart,
+  Quote,
   ReleaseHighlights,
   Section,
   SectionIntro,
@@ -400,15 +402,87 @@ fn main() -> anyhow::Result<()> {
   <Section
     width="full"
     title="Edge to edge"
-    lead="A `Section` with `width` set to `full`: the heading stays in the column, the picture runs to the edges."
+    lead="A `Section` with `width` set to `full`: the ground runs to the edges, heading and picture keep the column."
     size="sub"
   >
     <Figure
       src={url('sample-output.svg')}
       alt="A terminal showing three check results"
-      caption="A `Figure` loses its frame in a full-width section; the caption keeps the column."
+      caption="A `Figure` in a full-width section: its frame becomes the ground, the picture keeps the column."
       width={960}
       height={400}
+    />
+  </Section>
+
+  <Section
+    title="What it is made of"
+    lead="`Bento`: cards of unequal weight, each with the one picture that says what the part is for."
+  >
+    <Bento
+      items={[
+        {
+          title: 'runemark',
+          icon: 'rm',
+          label: 'Core',
+          body: 'The renderer: ANSI text in, static HTML out.',
+          meta: ['Rust', 'Node', 'WASM'],
+          size: 'wide',
+          href: url('docs/'),
+          visual: {
+            type: 'image',
+            src: url('sample-output.svg'),
+            alt: 'A terminal showing three check results',
+            width: 960,
+            height: 400,
+          },
+        },
+        {
+          title: 'runemark check',
+          icon: 'ck',
+          body: 'Every colour pair is checked before a page is written.',
+          meta: ['4.5:1 minimum'],
+          visual: { type: 'steps', items: ['Parse', 'Resolve colours', 'Check contrast', 'Write'] },
+        },
+        {
+          title: 'Bindings',
+          icon: 'bd',
+          label: 'Beta',
+          body: 'The same renderer where your build already runs.',
+          visual: { type: 'tags', items: ['Rust crate', 'npm', 'WASM', 'CLI', 'GitHub Action'] },
+        },
+        {
+          title: 'Golden fixtures',
+          icon: 'gf',
+          body: 'Each release is diffed against reference output, byte for byte.',
+          visual: { type: 'figure', value: '142', label: 'fixtures' },
+        },
+        {
+          title: 'Themes',
+          icon: 'th',
+          body: 'Light, dark and `auto`, each with checked contrast.',
+          meta: ['3 themes', 'CSS only'],
+          href: url('docs/'),
+        },
+      ]}
+    />
+  </Section>
+
+  <Section width="wide">
+    <Quote
+      eyebrow="runemark in writing"
+      text="The first terminal-to-HTML tool I have used that treats the output as text, not as a picture of text."
+      source="Sample quote, A starter site"
+      href="https://example.com/"
+      mentions={[
+        { name: 'Sample Weekly', href: 'https://example.com/' },
+        { name: 'Rust Notes' },
+        { name: 'Frontend Digest' },
+        { name: 'CLI Review' },
+        { name: 'Docs Club' },
+        { name: 'Build Log' },
+        { name: 'Terminal Times' },
+        { name: 'Open Source Radio' },
+      ]}
     />
   </Section>
 

@@ -56,17 +56,18 @@ const faqSchema = {
 
 <style>
   .faq {
-    max-width: var(--max);
+    max-width: var(--max-wide);
     margin: 0 auto;
-    padding: 0 24px var(--section-y);
+    padding: 0 var(--gutter) var(--section-y);
   }
   h2 {
     max-width: 12ch;
     margin: 0 0 40px;
     color: var(--heading);
     font-size: var(--h-size, var(--h-section));
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    font-family: var(--font-display);
+    font-weight: var(--h-weight);
+    letter-spacing: var(--h-tracking);
     line-height: 1.1;
   }
   .frame {
@@ -112,7 +113,7 @@ const faqSchema = {
     gap: 24px;
     padding: 18px 20px;
     color: var(--heading);
-    font-size: 18px;
+    font-size: var(--text-base);
     letter-spacing: -0.02em;
     line-height: 1.4;
     cursor: pointer;
@@ -151,7 +152,7 @@ const faqSchema = {
     margin: 0;
     padding: 0 20px 20px;
     color: var(--text);
-    font-size: 16px;
+    font-size: var(--text-md);
     line-height: 1.56;
   }
 </style>

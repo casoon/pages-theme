@@ -195,7 +195,7 @@ const css = [
     margin: 12px 14px 8px;
     color: var(--muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--text-xs);
     letter-spacing: 0.09em;
     text-transform: uppercase;
   }
@@ -212,7 +212,7 @@ const css = [
     padding: 0 14px;
     border-radius: 12px;
     color: var(--heading);
-    font-size: 16px;
+    font-size: var(--text-md);
     cursor: pointer;
   }
   .rail label:hover {
@@ -230,7 +230,7 @@ const css = [
   .rail-tag {
     color: var(--muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--text-xs);
   }
   .main {
     flex: 1 1 520px;
@@ -258,13 +258,14 @@ const css = [
     margin: 0 0 6px;
     color: var(--heading);
     font-size: var(--h-sub);
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    font-family: var(--font-display);
+    font-weight: var(--h-weight);
+    letter-spacing: var(--h-tracking);
     line-height: 1.12;
   }
   .desc {
     margin: 0;
-    font-size: 17px;
+    font-size: var(--text-base);
   }
   .meta {
     display: flex;
@@ -280,7 +281,7 @@ const css = [
     border-radius: 6px;
     color: var(--text);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--text-xs);
   }
   .meta .file {
     border-color: var(--ink);
@@ -303,7 +304,7 @@ const css = [
     padding: 0 18px;
     border-radius: 999px;
     color: var(--heading);
-    font-size: 15px;
+    font-size: var(--text-md);
     font-weight: 500;
     cursor: pointer;
   }
@@ -342,7 +343,7 @@ const css = [
     border-bottom: 1px solid var(--border);
     color: var(--muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--text-xs);
   }
   .out.terminal {
     border-color: var(--term-border);
@@ -358,7 +359,7 @@ const css = [
     margin: 0;
     padding: 18px;
     overflow: auto;
-    font-size: 13px;
+    font-size: var(--text-sm);
     line-height: 1.85;
   }
   .panel-out {
@@ -372,7 +373,7 @@ const css = [
     border: 0;
     border-radius: 0;
     overflow: auto;
-    font-size: 13px;
+    font-size: var(--text-sm);
   }
   .notes {
     padding: 0 20px 8px;
@@ -383,7 +384,7 @@ const css = [
     border-bottom: 1px solid var(--border);
     color: var(--muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--text-xs);
     letter-spacing: 0.09em;
     text-transform: uppercase;
   }
@@ -406,7 +407,7 @@ const css = [
   .notes dt {
     color: var(--heading);
     font-family: var(--font-mono);
-    font-size: 12.5px;
+    font-size: var(--text-xs);
   }
   .notes dd {
     display: flex;
@@ -417,12 +418,12 @@ const css = [
   }
   .note-text {
     color: var(--heading);
-    font-size: 15px;
+    font-size: var(--text-md);
   }
   .note-result {
     color: var(--muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--text-xs);
   }
   .steps {
     grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
@@ -448,16 +449,16 @@ const css = [
     background: var(--ink);
     color: var(--bg);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--text-xs);
   }
   .step-title {
     margin-top: 6px;
     color: var(--heading);
-    font-size: 18px;
+    font-size: var(--text-base);
     font-weight: 600;
   }
   .step-body {
-    font-size: 15px;
+    font-size: var(--text-md);
     line-height: 1.5;
   }
   .step-code {
@@ -467,7 +468,7 @@ const css = [
     border-radius: 8px;
     background: var(--surface);
     color: var(--heading);
-    font-size: 12.5px;
+    font-size: var(--text-xs);
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
@@ -477,7 +478,7 @@ const css = [
     gap: 8px;
     min-height: 44px;
     margin-top: 12px;
-    font-size: 15px;
+    font-size: var(--text-md);
     font-weight: 500;
   }
   .detail::after {
@@ -498,7 +499,7 @@ const css = [
       min-height: 44px;
       border: 1px solid var(--border-strong);
       border-radius: 999px;
-      font-size: 15px;
+      font-size: var(--text-md);
     }
     .rail input:checked + label {
       border-color: var(--surface);

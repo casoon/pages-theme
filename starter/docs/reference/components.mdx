@@ -55,18 +55,20 @@ const html = render(ansi);
 
 ## Type scale
 
-<div style={{ display: 'flex', flexDirection: 'column', gap: '14px', padding: '26px', border: '1px solid var(--border)', borderRadius: '14px', background: 'var(--surface)' }}>
-  <div style={{ fontSize: '52px', lineHeight: 1.1, letterSpacing: '-.03em', fontWeight: 600, color: 'var(--heading)' }}>Display 52</div>
-  <div style={{ fontSize: '38px', lineHeight: 1.15, letterSpacing: '-.025em', fontWeight: 600, color: 'var(--heading)' }}>Heading 38</div>
-  <div style={{ fontSize: '25px', letterSpacing: '-.02em', fontWeight: 600, color: 'var(--heading)' }}>Section 25</div>
-  <div>Body 16, Onest, 1.65 line height, measured to roughly 70 characters for comfortable reading.</div>
-  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '13px', color: 'var(--muted)' }}>Mono 13, JetBrains Mono, code and metadata</div>
+<div style={{ display: 'flex', flexDirection: 'column', gap: '14px', padding: '26px', border: '1px solid var(--border)', borderRadius: '16px', background: 'var(--surface)' }}>
+  <div style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--h-section)', lineHeight: 1.1, letterSpacing: 'var(--h-tracking)', fontWeight: 300, color: 'var(--heading)' }}>Section heading, Onest 300</div>
+  <div style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--h-sub)', lineHeight: 1.15, letterSpacing: 'var(--h-tracking)', fontWeight: 300, color: 'var(--heading)' }}>Sub-section heading</div>
+  <div style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--h-card)', fontWeight: 600, color: 'var(--heading)' }}>Card heading 24, Onest 600</div>
+  <div style={{ fontSize: 'var(--text-base)' }}>Body 18, Source Sans 3: the reading size of a page.</div>
+  <div style={{ fontSize: 'var(--text-md)' }}>UI 16: card text, navigation, buttons.</div>
+  <div style={{ fontSize: 'var(--text-sm)', color: 'var(--muted)' }}>Small 14: captions, notes, code.</div>
+  <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', letterSpacing: '.12em', textTransform: 'uppercase', color: 'var(--muted)' }}>Label 12, JetBrains Mono</div>
 </div>
 
 ## Colour tokens
 
 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '12px' }}>
-  <Swatch token="--brand" value="CASOON red" />
+  <Swatch token="--brand" value="CASOON turquoise" />
   <Swatch token="--accent" value="project accent" />
   <Swatch token="--surface" />
   <Swatch token="--bg-deep" />

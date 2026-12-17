@@ -54,13 +54,13 @@ const { title, lead, label } = Astro.props;
   h2 {
     margin: 0;
     color: var(--heading);
-    font-size: 16px;
+    font-size: var(--text-md);
     font-weight: 600;
   }
   .lead {
     margin: 6px 0 0;
     color: var(--muted);
-    font-size: 14.5px;
+    font-size: var(--text-sm);
   }
   header :global(> :last-child:not(.lead):not(h2)) {
     margin-top: 14px;
@@ -75,6 +75,6 @@ const { title, lead, label } = Astro.props;
     padding: 12px 20px;
     border-top: 1px solid var(--border);
     color: var(--muted);
-    font-size: 13.5px;
+    font-size: var(--text-sm);
   }
 </style>

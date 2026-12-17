@@ -16,7 +16,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: var(--text-md);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-wrap: pretty;
@@ -114,9 +114,16 @@ samp {
 pre.astro-code {
   margin: 0;
   padding: 18px;
-  font-size: 13px;
+  font-size: var(--text-sm);
   line-height: 1.8;
   overflow: auto;
+}
+/* A scrolled block keeps its right padding: the code line carries it, not the pre. */
+.astro-code > code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  padding-right: 18px;
 }
 
 /* ANSI output (lib/ansi.ts) */
@@ -190,7 +197,7 @@ pre.astro-code {
   align-items: center;
   gap: 10px;
   margin: 0 0 28px;
-  font-size: 14px;
+  font-size: var(--text-sm);
   font-weight: 400;
   line-height: 1.6;
   text-transform: uppercase;
@@ -208,8 +215,9 @@ h2.cp-label {
   display: block;
   margin: 0 0 40px;
   font-size: var(--h-size, var(--h-section));
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-weight: var(--h-weight);
+  letter-spacing: var(--h-tracking);
   line-height: 1.1;
   text-transform: none;
 }
@@ -223,7 +231,8 @@ h2.cp-label::before {
 }
 .cp-prose h2 {
   margin: 44px 0 14px;
-  font-size: 25px;
+  font-size: var(--h-card);
+  font-family: var(--font-display);
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.25;
@@ -232,7 +241,7 @@ h2.cp-label::before {
 }
 .cp-prose h3 {
   margin: 32px 0 10px;
-  font-size: 19px;
+  font-size: var(--text-base);
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--heading);
@@ -277,7 +286,7 @@ h2.cp-label::before {
   border-collapse: separate;
   border-spacing: 0;
   overflow: hidden;
-  font-size: 14.5px;
+  font-size: var(--text-sm);
 }
 /* Narrow screens: a wide table scrolls inside itself instead of widening the page. */
 @media (max-width: 900px) {
@@ -290,7 +299,7 @@ h2.cp-label::before {
   padding: 11px 16px;
   background: var(--bg-deep);
   color: var(--heading);
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 600;
   text-align: left;
 }

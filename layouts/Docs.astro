@@ -146,7 +146,7 @@ const editUrl = config.repo
   .toc {
     flex: 0 0 180px;
     padding: 40px 0;
-    font-size: 13.5px;
+    font-size: var(--text-sm);
   }
   .content {
     flex: 1 1 auto;
@@ -161,7 +161,7 @@ const editUrl = config.repo
     margin: 0 0 10px;
     color: var(--muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--text-xs);
     letter-spacing: 0.09em;
     text-transform: uppercase;
   }
@@ -179,7 +179,7 @@ const editUrl = config.repo
     border-left: 2px solid transparent;
     border-radius: 0 7px 7px 0;
     color: var(--muted);
-    font-size: 14px;
+    font-size: var(--text-sm);
   }
   .sidebar a:hover {
     color: var(--heading);
@@ -210,7 +210,7 @@ const editUrl = config.repo
     padding: 0;
     list-style: none;
     color: var(--muted);
-    font-size: 13px;
+    font-size: var(--text-sm);
   }
   .crumb li + li::before {
     content: '/';
@@ -223,13 +223,14 @@ const editUrl = config.repo
     margin: 0 0 12px;
     color: var(--heading);
     font-size: clamp(28px, 3.4vw, 38px);
-    font-weight: 600;
-    letter-spacing: -0.025em;
+    font-family: var(--font-display);
+    font-weight: var(--h-weight);
+    letter-spacing: var(--h-tracking);
     line-height: 1.15;
   }
   .lead {
     margin: 0 0 36px;
-    font-size: 17.5px;
+    font-size: var(--text-base);
   }
   .pager {
     display: grid;
@@ -254,17 +255,17 @@ const editUrl = config.repo
     display: block;
     margin-bottom: 3px;
     color: var(--muted);
-    font-size: 12px;
+    font-size: var(--text-xs);
   }
   .label {
     color: var(--heading);
-    font-size: 15px;
+    font-size: var(--text-md);
     font-weight: 500;
   }
   .meta {
     margin: 28px 0 0;
     color: var(--muted);
-    font-size: 13.5px;
+    font-size: var(--text-sm);
   }
   /* Next to muted text the accent alone is not distinguishable enough (WCAG 1.4.1). */
   .meta a {

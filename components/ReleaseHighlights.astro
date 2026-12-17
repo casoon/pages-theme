@@ -58,9 +58,9 @@ const changes = release.changes.slice(0, max);
 
 <style>
   .release-highlights {
-    max-width: var(--max);
+    max-width: var(--max-wide);
     margin: 0 auto;
-    padding: 0 24px var(--section-y);
+    padding: 0 var(--gutter) var(--section-y);
   }
   .head {
     display: flex;
@@ -73,7 +73,7 @@ const changes = release.changes.slice(0, max);
     margin: 0;
   }
   .head a {
-    font-size: 14px;
+    font-size: var(--text-sm);
   }
   ul {
     display: grid;
@@ -88,7 +88,7 @@ const changes = release.changes.slice(0, max);
     gap: 12px;
     padding-top: 18px;
     border-top: 1px solid var(--border);
-    font-size: 14.5px;
+    font-size: var(--text-sm);
     line-height: 1.55;
   }
   .dot {

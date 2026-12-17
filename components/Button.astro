@@ -21,9 +21,9 @@ const { href, variant = 'primary' } = Astro.props;
     min-height: 47px;
     padding: 10px 25px;
     overflow: hidden;
-    border-radius: 30px;
-    font-size: 15px;
-    font-weight: 500;
+    border-radius: 999px;
+    font-size: var(--text-md);
+    font-weight: 600;
     line-height: 1.4;
     white-space: nowrap;
   }
@@ -36,17 +36,22 @@ const { href, variant = 'primary' } = Astro.props;
   .btn:focus-visible .label {
     transform: translateY(calc(-1 * var(--roll)));
   }
+  /* CASOON: the main button is a dark pill (light in the dark theme). */
   .primary {
-    background: linear-gradient(180deg, var(--accent-top) 0%, var(--accent-fill) 25%, var(--accent-fill) 100%);
-    color: #fff;
+    background: var(--ink);
+    color: var(--bg);
   }
   .secondary {
-    background: linear-gradient(180deg, #383532 0%, #11100e 25%, #11100e 100%);
-    color: #fff;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--heading);
   }
-  .primary:hover,
+  .primary:hover {
+    color: var(--bg);
+  }
   .secondary:hover {
-    color: #fff;
+    border-color: var(--heading);
+    color: var(--heading);
   }
   .quiet {
     padding-inline: 0;

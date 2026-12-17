@@ -35,7 +35,7 @@ export interface CasoonPagesOptions {
   license?: string | false;
   /** Default branch, used for "Edit this page" links. Default: "main". */
   branch?: string;
-  /** Project accent colour for light and dark theme. Default: CASOON petrol. Both must meet 4.5:1 on the page background. */
+  /** Project accent colour for light and dark theme. Default: CASOON turquoise. Both must meet 4.5:1 on the page background. */
   accent?: { light: string; dark: string };
   /**
    * Project favicon, as paths in the project's `public/` (resolved with `base`). Each one is

@@ -54,7 +54,7 @@ const panels = await Promise.all(tabs.map((t) => Astro.slots.render(t.id)));
     padding: 9px 14px;
     border-bottom: 2px solid transparent;
     color: var(--muted);
-    font-size: 14px;
+    font-size: var(--text-sm);
     cursor: pointer;
   }
   input:checked + label {
@@ -94,7 +94,7 @@ const panels = await Promise.all(tabs.map((t) => Astro.slots.render(t.id)));
     padding: 0;
     border: 0;
     background: none !important;
-    font-size: 13.5px;
+    font-size: var(--text-sm);
   }
   .panel :global(> :last-child) {
     margin-bottom: 0;
