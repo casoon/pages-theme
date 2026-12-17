@@ -221,6 +221,10 @@ const code = exampleCode(element);
     padding: 48px 0;
     border-block: 1px solid var(--border);
   }
+  /* The stage gives the spacing; a Section inside it keeps its width but not its bottom space. */
+  .stage > :global(.section) {
+    padding-bottom: 0;
+  }
   .see {
     margin: 32px 0 0;
   }

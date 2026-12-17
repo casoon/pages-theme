@@ -27,9 +27,14 @@ pnpm install
 pnpm dev
 ```
 
-`pnpm build`, `pnpm check` (Biome), `pnpm type-check` (`astro check`, theme included) and
+`pnpm build`, `pnpm check` (Biome, and whether `ELEMENTS.md` is current), `pnpm type-check` (`astro check`, theme included) and
 `pnpm test:accent` (the `accent` option in a real build, needs Playwright's Chromium) run from
 the root.
+
+A new or changed component gets its entry in `lib/elements.ts` (group, rating, use, avoid, an
+example). It feeds the `/elements/` pages and `ELEMENTS.md`, the catalogue shipped with the
+package that the `casoon-pages` skill reads to pick components for a project page; regenerate it
+with `pnpm elements`.
 
 ## Release
 

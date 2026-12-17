@@ -22,6 +22,11 @@ export interface Element {
   use: string;
   avoid: string;
   example?: Example;
+  /**
+   * The component has no width of its own and sits inside a `Section` (or a `Split`) on a page;
+   * its example is shown and printed that way.
+   */
+  inSection?: boolean;
   /** Where to see it when there is no example. */
   see?: { label: string; href: string };
 }
@@ -216,6 +221,7 @@ export const elements: Element[] = [
   },
   {
     name: 'Bento',
+    inSection: true,
     group: 'content',
     rating: 'solid',
     does: 'Cards of unequal weight for the parts of a project, each with one visual.',
@@ -364,6 +370,7 @@ export const elements: Element[] = [
   },
   {
     name: 'FlowPanel',
+    inSection: true,
     group: 'content',
     rating: 'sparingly',
     does: 'A branch: one start, two to four ways, one shared result, as the medium of a `Split`.',
@@ -398,6 +405,7 @@ export const elements: Element[] = [
   },
   {
     name: 'PackageCatalog',
+    inSection: true,
     group: 'content',
     rating: 'solid',
     does: 'Every package of a multi-package project, grouped by purpose.',
@@ -424,6 +432,7 @@ export const elements: Element[] = [
   // Code and output
   {
     name: 'Install',
+    inSection: true,
     group: 'output',
     rating: 'recommended',
     does: 'Install commands per package manager as tabs, with copy.',
@@ -440,6 +449,7 @@ export const elements: Element[] = [
   },
   {
     name: 'CodeBlock',
+    inSection: true,
     group: 'output',
     rating: 'recommended',
     does: 'Highlighted code with a title, copy and line marks.',
@@ -455,6 +465,7 @@ export const elements: Element[] = [
   },
   {
     name: 'Terminal',
+    inSection: true,
     group: 'output',
     rating: 'recommended',
     does: 'Real ANSI output in a terminal window, rendered at build time.',
@@ -464,6 +475,7 @@ export const elements: Element[] = [
   },
   {
     name: 'Transform',
+    inSection: true,
     group: 'output',
     rating: 'recommended',
     does: 'Real output twice: raw in a terminal, as a page in a browser window, with tabs.',
@@ -490,6 +502,7 @@ export const elements: Element[] = [
   },
   {
     name: 'Tabs',
+    inSection: true,
     group: 'output',
     rating: 'solid',
     does: 'CSS-only tabs, one named slot per tab.',
@@ -571,6 +584,7 @@ export const elements: Element[] = [
   // Pictures
   {
     name: 'Figure',
+    inSection: true,
     group: 'pictures',
     rating: 'recommended',
     does: 'An image or drawing in a frame, with title and caption; zoom opens it full size.',
@@ -608,6 +622,7 @@ export const elements: Element[] = [
   },
   {
     name: 'DotArt',
+    inSection: true,
     group: 'pictures',
     rating: 'sparingly',
     does: 'A picture drawn as dots in the theme’s colours; layers move with the mouse and on scroll.',
@@ -659,6 +674,7 @@ export const elements: Element[] = [
   },
   {
     name: 'BarCompare',
+    inSection: true,
     group: 'proof',
     rating: 'solid',
     does: 'Measurements as pairs of bars.',
@@ -674,6 +690,7 @@ export const elements: Element[] = [
   },
   {
     name: 'Quote',
+    inSection: true,
     group: 'proof',
     rating: 'solid',
     does: 'One real quote with its source, and where the project was mentioned.',
@@ -689,6 +706,7 @@ export const elements: Element[] = [
   },
   {
     name: 'Badge',
+    inSection: true,
     group: 'proof',
     rating: 'recommended',
     does: 'A static badge for version, licence or registry; `Badges` sets a row of them.',
@@ -707,6 +725,7 @@ export const elements: Element[] = [
   },
   {
     name: 'Integrations',
+    inSection: true,
     group: 'proof',
     rating: 'sparingly',
     does: 'A grid of things the project plugs into, as text marks.',
@@ -724,6 +743,7 @@ export const elements: Element[] = [
   // Ways on
   {
     name: 'LinkRow',
+    inSection: true,
     group: 'nav',
     rating: 'recommended',
     does: 'Text links with an arrow below a section.',
@@ -740,6 +760,7 @@ export const elements: Element[] = [
   },
   {
     name: 'Button',
+    inSection: true,
     group: 'nav',
     rating: 'recommended',
     does: 'A link as a button: `primary` (dark pill), `secondary` (outlined) or `quiet`.',
@@ -749,6 +770,7 @@ export const elements: Element[] = [
   },
   {
     name: 'LinkList',
+    inSection: true,
     group: 'nav',
     rating: 'recommended',
     does: 'Linked rows of title, sentence and arrow.',
@@ -765,6 +787,7 @@ export const elements: Element[] = [
   },
   {
     name: 'StepPath',
+    inSection: true,
     group: 'nav',
     rating: 'solid',
     does: 'A numbered reading path of a few linked steps.',
@@ -802,6 +825,7 @@ export const elements: Element[] = [
   // Docs pages
   {
     name: 'ApiEntry',
+    inSection: true,
     group: 'docs',
     rating: 'recommended',
     does: 'One API item: kind, name, signature, parameters and text.',
@@ -820,6 +844,7 @@ export const elements: Element[] = [
   },
   {
     name: 'Callout',
+    inSection: true,
     group: 'docs',
     rating: 'solid',
     does: 'A note, tip, caution or deprecation in the text.',
@@ -832,6 +857,7 @@ export const elements: Element[] = [
   },
   {
     name: 'SpecList',
+    inSection: true,
     group: 'docs',
     rating: 'solid',
     does: 'Term and value rows: the data sheet of a page.',
@@ -848,6 +874,7 @@ export const elements: Element[] = [
   },
   {
     name: 'ElementList',
+    inSection: true,
     group: 'docs',
     rating: 'solid',
     does: 'A term in mono beside its explanation.',
@@ -864,6 +891,7 @@ export const elements: Element[] = [
   },
   {
     name: 'Swatch',
+    inSection: true,
     group: 'docs',
     rating: 'sparingly',
     does: 'A colour token with its value.',
@@ -904,8 +932,13 @@ export function exampleCode(element: Element): string {
     ),
   ];
   const open = attrs.length ? `<${name}\n  ${attrs.join('\n  ')}\n` : `<${name}`;
-  const body = inner.length
+  let body = inner.length
     ? `${open}>\n  ${inner.join('\n  ')}\n</${name}>`
     : `${open}${attrs.length ? '' : ' '}/>`;
-  return `---\nimport { ${name} } from '@casoon/pages-theme/components';\n---\n\n${body}`;
+  let imports = name;
+  if (element.inSection) {
+    body = `<Section title="…">\n  ${body.split('\n').join('\n  ')}\n</Section>`;
+    imports = [name, 'Section'].sort().join(', ');
+  }
+  return `---\nimport { ${imports} } from '@casoon/pages-theme/components';\n---\n\n${body}`;
 }
