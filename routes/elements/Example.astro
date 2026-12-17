@@ -1,0 +1,20 @@
+---
+/** Renders an element's example with the real component (used by the element pages). */
+import * as components from '../../components/index';
+import type { Element } from '../../lib/elements';
+
+interface Props {
+  element: Element;
+}
+
+const { element } = Astro.props;
+// biome-ignore lint/suspicious/noExplicitAny: any theme component, picked by name
+const Component = (components as Record<string, any>)[element.name];
+const example = element.example ?? {};
+const named = Object.entries(example.slots ?? {});
+---
+
+<Component {...example.props}>
+  {example.slot && <Fragment set:html={example.slot} />}
+  {named.map(([name, html]) => <Fragment slot={name} set:html={html} />)}
+</Component>

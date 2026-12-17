@@ -88,6 +88,7 @@ export const collections = { docs: docsCollection() };
 | `showcase` | `./src/showcase.ts` | Module exporting `examples: ShowcaseExample[]`, or `false` |
 | `showcaseLayout` | `list` | Showcase overview: `list` (every example in turn) or `explorer`; see „Showcase explorer" |
 | `useCases` | `./src/use-cases.ts` if it exists | Module exporting `useCases: UseCase[]` (and optionally `lead`, `tradeoffs`), or `false`; see „Use cases" |
+| `elements` | `false` | the theme's own catalogue at `/elements/`: every component grouped by its job, rated (recommended, solid, use sparingly), each with its own page showing the live component, the code for that example and its `Props`; for the theme's site, not for project pages |
 | `demo` | `false` | Header label of a live demo page; the project supplies `src/pages/demo.astro` |
 | `nav` | `[]` | Further header entries after the theme's own: `{ label, href }` with an absolute `https://` URL, e.g. a related site |
 | `mdxComponents` | – | Module exporting `components` for docs MDX, next to the theme's; see „Docs frontmatter" |

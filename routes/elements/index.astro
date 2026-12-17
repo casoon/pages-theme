@@ -1,0 +1,266 @@
+---
+import config from 'virtual:casoon-pages/config';
+import Base from '../../layouts/Base.astro';
+import { inlineMarkdown } from '../../lib/changelog';
+import { elements, groups, ratings, slug } from '../../lib/elements';
+import { url } from '../../lib/url';
+
+const title = 'Elements';
+const lead = `The building blocks of the theme, grouped by the job they do on a page, each rated by how often it pays off. Every element opens its own page with the real component and the code for it.`;
+const filters = [
+  ['all', 'All'],
+  ...Object.entries(ratings).map(([id, r]) => [id, r.label]),
+] as const;
+---
+
+<Base title={title} description={lead}>
+  <section class="elements">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href={url()}>{config.name}</a></li>
+        <li aria-current="page">{title}</li>
+      </ol>
+    </nav>
+    <h1>{title}</h1>
+    <p class="lead">{lead}</p>
+
+    <div class="filter" role="radiogroup" aria-label="Rating">
+      {
+        filters.map(([id, label], i) => (
+          <>
+            <input class="visually-hidden" type="radio" name="rating" id={`rating-${id}`} value={id} checked={i === 0} />
+            <label for={`rating-${id}`}>{label}</label>
+          </>
+        ))
+      }
+    </div>
+
+    {
+      groups.map((group) => {
+        const items = elements.filter((e) => e.group === group.id);
+        return (
+          <section class="group" aria-labelledby={`group-${group.id}`}>
+            <header>
+              <h2 id={`group-${group.id}`}>{group.title}</h2>
+              <p>{group.lead}</p>
+            </header>
+            <ul class="cards">
+              {items.map((e) => (
+                <li class="card" data-rating={e.rating}>
+                  <p class="rating" data-level={ratings[e.rating].level}>
+                    <span class="dots" aria-hidden="true">
+                      <i />
+                      <i />
+                      <i />
+                    </span>
+                    {ratings[e.rating].label}
+                  </p>
+                  <h3>
+                    <a href={url(`elements/${slug(e.name)}/`)}>{e.name}</a>
+                  </h3>
+                  <p class="does" set:html={inlineMarkdown(e.does)} />
+                  <dl>
+                    <dt>Use</dt>
+                    <dd set:html={inlineMarkdown(e.use)} />
+                    <dt>Avoid</dt>
+                    <dd set:html={inlineMarkdown(e.avoid)} />
+                  </dl>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })
+    }
+  </section>
+</Base>
+
+<style>
+  .elements {
+    max-width: var(--max-wide);
+    margin: 0 auto;
+    padding: 24px var(--gutter) var(--section-y);
+  }
+  .crumb ol {
+    display: flex;
+    gap: 8px;
+    margin: 0 0 28px;
+    padding: 0;
+    color: var(--muted);
+    font-size: var(--text-sm);
+    list-style: none;
+  }
+  .crumb li + li::before {
+    content: '/';
+    margin-right: 8px;
+  }
+  .crumb a {
+    color: var(--muted);
+  }
+  h1 {
+    margin: 0;
+    font-size: var(--h-display);
+    font-family: var(--font-display);
+    font-weight: var(--h-weight);
+    letter-spacing: var(--h-tracking);
+    line-height: 1.02;
+  }
+  .lead {
+    max-width: 42rem;
+    margin: 20px 0 40px;
+    font-size: var(--text-lg);
+    line-height: 1.6;
+  }
+  .filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 24px;
+  }
+  .filter label {
+    padding: 7px 16px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    cursor: pointer;
+  }
+  .filter input:checked + label {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .filter input:focus-visible + label {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  /* Filter without script: a picked rating hides the other cards and empty groups. */
+  .elements:has(#rating-recommended:checked) .card:not([data-rating='recommended']),
+  .elements:has(#rating-solid:checked) .card:not([data-rating='solid']),
+  .elements:has(#rating-sparingly:checked) .card:not([data-rating='sparingly']) {
+    display: none;
+  }
+  .elements:has(#rating-recommended:checked) .group:not(:has([data-rating='recommended'])),
+  .elements:has(#rating-solid:checked) .group:not(:has([data-rating='solid'])),
+  .elements:has(#rating-sparingly:checked) .group:not(:has([data-rating='sparingly'])) {
+    display: none;
+  }
+  .group {
+    padding: 40px 0 0;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+  .group header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 24px;
+    margin-bottom: 24px;
+  }
+  h2 {
+    margin: 0;
+    font-size: var(--h-sub);
+    font-family: var(--font-display);
+    font-weight: var(--h-weight);
+    letter-spacing: var(--h-tracking);
+  }
+  .group header p {
+    margin: 0;
+    color: var(--muted);
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-card);
+    background: var(--surface);
+  }
+  .card:hover {
+    border-color: var(--border-strong);
+  }
+  h3 {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-base);
+    font-weight: 500;
+  }
+  h3 a {
+    color: var(--heading);
+  }
+  /* The whole card is the link. */
+  h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  h3 a:focus-visible {
+    outline: none;
+  }
+  .card:has(a:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .dots {
+    display: flex;
+    gap: 3px;
+  }
+  .dots i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--border-strong);
+  }
+  .rating[data-level='3'] .dots i,
+  .rating[data-level='2'] .dots i:nth-child(-n + 2),
+  .rating[data-level='1'] .dots i:first-child {
+    background: var(--accent);
+  }
+  .does {
+    margin: 0;
+    color: var(--text);
+    font-size: var(--text-md);
+    line-height: 1.55;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 12px;
+    margin: 4px 0 0;
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+  dt {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.75;
+    text-transform: uppercase;
+  }
+  dd {
+    margin: 0;
+  }
+</style>

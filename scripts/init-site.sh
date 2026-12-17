@@ -25,6 +25,13 @@ node -e '
   const lines = fs.readFileSync(file, "utf8").split("\n");
   fs.writeFileSync(file, lines.filter((l) => !/Workspace only|"\.\.\/\.\.\//.test(l)).join("\n"));
 ' "$site/tsconfig.json"
+# Drop the theme-only options (the elements catalogue) from astro.config.mjs.
+node -e '
+  const fs = require("node:fs");
+  const file = process.argv[1];
+  const lines = fs.readFileSync(file, "utf8").split("\n");
+  fs.writeFileSync(file, lines.filter((l) => !/Workspace only/.test(l)).join("\n"));
+' "$site/astro.config.mjs"
 mkdir -p "$target/.github/workflows"
 for item in .github/workflows/pages.yml docs examples CHANGELOG.md; do
   if [[ -e "$target/$item" ]]; then
