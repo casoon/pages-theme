@@ -6,6 +6,8 @@ site renders.
 
 ## [Unreleased]
 
+## [0.29.0] - 2026-12-17
+
 ### Added
 
 - **Chapter:** opener of a chapter on a long start page, with a large number, a display title, a lead and anchor links to what the chapter covers.
