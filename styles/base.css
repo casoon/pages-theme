@@ -318,6 +318,24 @@ h2.cp-label::before {
 /* Space between the hero's sand ground and whatever a site places right after it. The theme
    `Integrations` brings its own top padding (a band with a ground); everything else — the theme
    sections, a site's own aside or card — would otherwise sit flush against the hero's lower edge. */
-main > .hero + :not(.integrations) {
+main > .hero + :not(.integrations, .band) {
   margin-top: clamp(40px, 6vw, 72px);
+}
+
+/* Dark brand ground for a band or chapter (`Band tone="invert"`): dark in both themes, so
+   light-dark() tokens (syntax colours) take their dark value. Same token set as
+   `Hero tone="invert"`; child components follow through the tokens. */
+.cp-invert {
+  color-scheme: dark;
+  --heading: #fff;
+  --text: rgb(255 255 255 / 0.78);
+  --muted: rgb(255 255 255 / 0.68);
+  --border: rgb(255 255 255 / 0.2);
+  --border-strong: rgb(255 255 255 / 0.32);
+  --surface: rgb(255 255 255 / 0.07);
+  --bg-deep: rgb(255 255 255 / 0.1);
+  --code-bg: rgb(255 255 255 / 0.07);
+  --accent: var(--invert-accent);
+  --shadow: none;
+  color: var(--text);
 }

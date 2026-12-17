@@ -14,8 +14,12 @@ interface Props {
   eyebrow?: string;
   /** Anchor for links to the section. */
   id?: string;
-  /** Content width: `default` (the theme's `--max`), `narrow` (a reading column) or `wide`. */
-  width?: 'default' | 'narrow' | 'wide';
+  /**
+   * Content width: `default` (the theme's `--max`), `narrow` (a reading column), `wide`, or
+   * `full`: the heading stays in the wide column, the slot runs edge to edge — a pause for one
+   * large image (a `Figure` loses its frame there, its caption keeps the column's padding).
+   */
+  width?: 'default' | 'narrow' | 'wide' | 'full';
   /** Heading level: `section` (default) or the smaller `sub`. */
   size?: 'section' | 'sub';
   /** Text links with an arrow below the slot (`LinkRow`). */
@@ -56,6 +60,28 @@ const { title, lead, eyebrow, id, width = 'default', size = 'section', links } =
   }
   .is-wide {
     max-width: var(--max-wide);
+    padding-inline: var(--gutter);
+  }
+  .is-full {
+    max-width: none;
+    padding-inline: 0;
+  }
+  .is-full header,
+  .is-full .body > :global(.links) {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: var(--max-wide);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .is-full .body > :global(.figure .frame) {
+    border-inline: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .is-full .body > :global(.figure figcaption) {
+    max-width: var(--max-wide);
+    margin-inline: auto;
     padding-inline: var(--gutter);
   }
   header {

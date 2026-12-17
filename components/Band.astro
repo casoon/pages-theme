@@ -1,0 +1,44 @@
+---
+/**
+ * A ground across the full width for one or more sections: wraps any theme sections (`Section`,
+ * `Split`, `Chapter`, `Statement` …) so a chapter of a long start page reads as one surface and
+ * the page changes ground between chapters. The sections inside keep their own widths and the
+ * space below themselves; the band adds the same space above its first section. `sand` is the
+ * hero's ground, `sunken` a step darker, `invert` dark in both themes (the children follow
+ * through the tokens, as in `Hero tone="invert"`).
+ */
+interface Props {
+  tone?: 'sand' | 'sunken' | 'invert';
+  /** Anchor for links to the band, such as an `AnchorGrid` card. */
+  id?: string;
+}
+
+const { tone = 'sand', id } = Astro.props;
+---
+
+<div id={id} class:list={['band', `is-${tone}`, tone === 'invert' && 'cp-invert']}>
+  <slot />
+</div>
+
+<style>
+  .band {
+    margin: 0 0 var(--section-y);
+    padding-top: var(--section-y);
+  }
+  /* A panel inside that sits on --bg-deep steps one level away from the band's own ground. */
+  .is-sand {
+    background: var(--bg-deep);
+  }
+  .is-sand > :global(*) {
+    --bg-deep: var(--bg-sunken);
+  }
+  .is-sunken {
+    background: var(--bg-sunken);
+  }
+  .is-sunken > :global(*) {
+    --bg-deep: var(--bg);
+  }
+  .is-invert {
+    background: var(--invert-bg);
+  }
+</style>

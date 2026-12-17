@@ -6,9 +6,11 @@ import {
   AudienceList,
   Badge,
   Badges,
+  Band,
   BarCompare,
   BuildOutput,
   CallToAction,
+  Chapter,
   CodeBlock,
   Compare,
   ElementList,
@@ -32,6 +34,7 @@ import {
   Split,
   Spotlight,
   StatBand,
+  Statement,
   Terminal,
   Tradeoffs,
   VideoEmbed,
@@ -266,6 +269,17 @@ fn main() -> anyhow::Result<()> {
     ]}
   />
 
+  <Chapter
+    number="01"
+    eyebrow="Chapter"
+    title="How a report becomes a page"
+    lead="A long start page reads in chapters. `Chapter` opens one, `Band` gives it a ground, `Statement` sets a pause."
+    items={[
+      { label: 'Rendering pipeline', href: url('docs/reference/api/') },
+      { label: 'One page of facts', href: '#sheet' },
+    ]}
+  />
+
   <SectionIntro
     title="One renderer. Every place the output ends up."
     lead="Most tools colour a terminal and leave the page to guess. runemark starts from the other end: **a flat frame first, HTML second.**"
@@ -290,6 +304,7 @@ fn main() -> anyhow::Result<()> {
     />
   </Split>
 
+  <Band tone="sand">
   <Split
     index="02"
     reverse
@@ -344,6 +359,7 @@ fn main() -> anyhow::Result<()> {
       ]}
     />
   </Split>
+  </Band>
 
   <Split
     index="04"
@@ -359,6 +375,42 @@ fn main() -> anyhow::Result<()> {
       ]}
     />
   </Split>
+
+  <Statement
+    text="Output is **read**, not watched: text the reader can copy, search and zoom."
+    note="`Statement`: one sentence on its own, a pause between dense sections."
+  />
+
+  <Split
+    index="05"
+    media="wide"
+    eyebrow="Media"
+    title="When the picture carries the row."
+    lead="`media` set to `wide` gives the medium about two thirds; a command can sit small beneath it."
+  >
+    <Figure
+      src={url('sample-output.svg')}
+      alt="A terminal showing three check results"
+      width={960}
+      height={400}
+    />
+    <CodeBlock code="runemark render report.ansi > out.html" lang="shell" title="terminal" />
+  </Split>
+
+  <Section
+    width="full"
+    title="Edge to edge"
+    lead="A `Section` with `width` set to `full`: the heading stays in the column, the picture runs to the edges."
+    size="sub"
+  >
+    <Figure
+      src={url('sample-output.svg')}
+      alt="A terminal showing three check results"
+      caption="A `Figure` loses its frame in a full-width section; the caption keeps the column."
+      width={960}
+      height={400}
+    />
+  </Section>
 
   <Showcase
     eyebrow="Showcase"
@@ -399,6 +451,13 @@ fn main() -> anyhow::Result<()> {
       'The page shows a frame, not a live session.',
       'Wide glyphs are measured by a table that is updated with Unicode.',
     ]}
+  />
+
+  <Chapter
+    number="02"
+    tone="invert"
+    title="Where the work happens"
+    lead="The second chapter, on the dark ground: `Chapter` with `tone` set to `invert`."
   />
 
   <Section
