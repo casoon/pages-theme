@@ -6,6 +6,8 @@ site renders.
 
 ## [Unreleased]
 
+## [0.30.0] - 2026-12-18
+
 ### Added
 
 - **Bento:** cards of unequal weight for the parts of a project, each with one visual: a screenshot, narrowing steps, tags or one large figure.
