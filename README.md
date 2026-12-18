@@ -188,9 +188,9 @@ Import from `@casoon/pages-theme/components` in `.astro` files; available direct
 | `ExamplePanel` | Input next to output; used by the showcase routes |
 | `Demo` | Stage for the project running live in the page; see „Live demo" |
 
-Start-page widths are two tokens: `--max` (1100 px) for reading-width blocks and `--max-wide`
-(1240 px, inner padding `--gutter`) for `Hero`, `Split`, `Spotlight`, `Showcase`, `Tradeoffs` and
-`Section width="wide"`, so their text edge lines up. Drawings take `--diagram-node`,
+The start page has one content column: `--max-wide` (1240 px, inner padding `--gutter`), used by
+every section component, so their text edge lines up. `--max` is the same column for a block with
+24 px inner padding (`max-width: var(--max); padding: 0 24px`): its text edge meets the others. Drawings take `--diagram-node`,
 `--diagram-line` and `--diagram-accent` (derived from `--ink`, `--border-strong` and `--accent`)
 and `--heading` for text, so they follow the theme.
 
