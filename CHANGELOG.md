@@ -6,6 +6,8 @@ site renders.
 
 ## [Unreleased]
 
+## [0.30.1] - 2026-12-18
+
 ### Fixed
 
 - **DotArt:** project sites build again. 0.30.0 imported `sharp` into every page, which a site without its own `sharp` cannot resolve; it now loads only for picture layers, from the theme's own dependencies.
