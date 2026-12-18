@@ -19,12 +19,14 @@ import {
   StatBand,
   Terminal,
   Tour,
+  Transform,
   UseCases,
 } from '@casoon/pages-theme/components';
 import Base from '@casoon/pages-theme/layouts/Base.astro';
 import { parseChangelog } from '@casoon/pages-theme/lib/changelog';
 import { url } from '@casoon/pages-theme/url';
 import check from '../../../examples/check.ansi?raw';
+import diff from '../../../examples/diff.ansi?raw';
 import report from '../../../examples/report.ansi?raw';
 
 // Skip "Unreleased": it has no version to show as "New in v…" yet.
@@ -50,10 +52,23 @@ fs::write("out.html", html)?;`;
 
 <Base>
   <Hero
+    layout="stage"
     title="Terminal output that survives the browser."
-    lead="runemark renders ANSI streams — status, reports, diffs, errors — as accessible, script-free HTML. Same renderer in Rust and Node."
+    lead="runemark turns raw ANSI streams into selectable, accessible HTML: the colours of the terminal, no script, no screenshot. One deterministic renderer for Rust and Node."
   >
+    <Transform
+      slot="art"
+      label="Example output"
+      from="Terminal · raw ANSI"
+      to="Browser · HTML, selectable, no script"
+      items={[
+        { label: 'runemark check', command: 'runemark check ./report', ansi: check, url: 'ci.example.org/runs/1842' },
+        { label: 'git diff', command: 'git diff --color', ansi: diff, url: 'docs.example.org/changes' },
+        { label: 'cargo test', command: 'cargo test --color always', ansi: report, url: 'ci.example.org/tests' },
+      ]}
+    />
     <Install
+      slot="install"
       commands={[
         { label: 'cargo', command: 'cargo add runemark' },
         { label: 'npm', command: 'npm i @casoon/runemark' },
@@ -70,19 +85,8 @@ fs::write("out.html", html)?;`;
       <Badge>npm 0.4.2</Badge>
       <Badge>0 runtime deps</Badge>
     </Badges>
-    <Terminal slot="output" title="runemark check ./report" dots ansi={check} />
-    <a slot="caption" href={url('showcase/')}>See more output in the examples →</a>
   </Hero>
 
-  <StatBand
-    label="runemark in numbers"
-    items={[
-      { value: '0 kB', label: 'client JavaScript on rendered pages' },
-      { value: '142', label: 'golden fixtures, diffed on every build' },
-      { value: '4.5:1', label: 'minimum contrast, checked per colour pair' },
-      { value: '2', label: 'bindings, one renderer: Rust and Node' },
-    ]}
-  />
 
   <Tour
     id="tour"
@@ -108,6 +112,16 @@ fs::write("out.html", html)?;`;
       <p class="stage-note">What the reader gets: text and spans, no script, no image.</p>
     </div>
   </Tour>
+
+  <StatBand
+    label="runemark in numbers"
+    items={[
+      { value: '0 kB', label: 'client JavaScript on rendered pages' },
+      { value: '142', label: 'golden fixtures, diffed on every build' },
+      { value: '4.5:1', label: 'minimum contrast, checked per colour pair' },
+      { value: '2', label: 'bindings, one renderer: Rust and Node' },
+    ]}
+  />
 
   <UseCases
     title="What it gets used for"
@@ -186,7 +200,7 @@ fs::write("out.html", html)?;`;
   }
   .stage-note {
     margin: 16px 0 0;
-    font-size: 14.5px;
+    font-size: var(--text-sm);
   }
   .stage-note code {
     padding: 1px 5px;

@@ -98,7 +98,7 @@ const stages = await Promise.all(steps.map((_, i) => Astro.slots.render(`step-${
     gap: 10px;
     margin: 0 0 16px;
     color: var(--heading);
-    font-size: 14px;
+    font-size: var(--text-sm);
     text-transform: uppercase;
   }
   .dot {
@@ -111,15 +111,16 @@ const stages = await Promise.all(steps.map((_, i) => Astro.slots.render(`step-${
     margin: 0;
     color: var(--heading);
     font-size: var(--h-section);
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    font-family: var(--font-display);
+    font-weight: var(--h-weight);
+    letter-spacing: var(--h-tracking);
     line-height: 1.1;
     text-wrap: balance;
   }
   .lead {
     flex: 1 1 380px;
     margin: 0;
-    font-size: 18px;
+    font-size: var(--text-base);
   }
   .lead :global(strong) {
     color: var(--heading);
@@ -170,7 +171,7 @@ const stages = await Promise.all(steps.map((_, i) => Astro.slots.render(`step-${
   .index {
     color: var(--accent);
     font-family: var(--font-mono);
-    font-size: 14px;
+    font-size: var(--text-sm);
     line-height: 1.9;
   }
   .text {
@@ -180,13 +181,14 @@ const stages = await Promise.all(steps.map((_, i) => Astro.slots.render(`step-${
   }
   .title {
     color: var(--heading);
-    font-size: 20px;
+    font-size: var(--text-lg);
+    font-family: var(--font-display);
     font-weight: 600;
     letter-spacing: -0.01em;
     line-height: 1.3;
   }
   .step-body {
-    font-size: 15px;
+    font-size: var(--text-md);
     line-height: 1.5;
   }
   .step-body :global(code) {
@@ -203,7 +205,7 @@ const stages = await Promise.all(steps.map((_, i) => Astro.slots.render(`step-${
     min-height: 44px;
     margin-top: 4px;
     padding-left: 20px;
-    font-size: 15px;
+    font-size: var(--text-md);
     font-weight: 500;
   }
   .link::after {

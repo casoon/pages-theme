@@ -81,7 +81,7 @@ const id = `code-${hash.toString(36)}`;
     border-bottom: 1px solid var(--border);
     color: var(--muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--text-xs);
   }
   /* A long file name breaks instead of pushing label and copy button out of the bar. */
   .title {
@@ -100,7 +100,7 @@ const id = `code-${hash.toString(36)}`;
     border-radius: 7px;
     background: none;
     color: var(--muted);
-    font-size: 12px;
+    font-size: var(--text-xs);
     cursor: pointer;
   }
   .copy:hover {
@@ -129,7 +129,7 @@ const id = `code-${hash.toString(36)}`;
     background: var(--ink);
     color: var(--bg);
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: var(--text-xs);
     line-height: 1;
     user-select: none;
   }

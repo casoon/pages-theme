@@ -34,9 +34,9 @@ const heading = Astro.props.heading ?? s.buildOutputHeading;
 
 <style>
   .build {
-    max-width: var(--max);
+    max-width: var(--max-wide);
     margin: 0 auto;
-    padding: 0 24px var(--section-y);
+    padding: 0 var(--gutter) var(--section-y);
   }
   .head {
     display: flex;
@@ -51,7 +51,7 @@ const heading = Astro.props.heading ?? s.buildOutputHeading;
   }
   .head a {
     flex-shrink: 0;
-    font-size: 14px;
+    font-size: var(--text-sm);
     white-space: nowrap;
   }
   figure {
@@ -80,12 +80,12 @@ const heading = Astro.props.heading ?? s.buildOutputHeading;
   }
   p {
     margin: 0;
-    font-size: 14.5px;
+    font-size: var(--text-sm);
   }
   .file {
     flex-shrink: 0;
     color: var(--muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--text-xs);
   }
 </style>

@@ -53,12 +53,13 @@ const tone = (kind: string) =>
     margin: 0 0 12px;
     color: var(--heading);
     font-size: 38px;
-    font-weight: 600;
-    letter-spacing: -0.025em;
+    font-family: var(--font-display);
+    font-weight: var(--h-weight);
+    letter-spacing: var(--h-tracking);
   }
   .lead {
     margin: 0 0 44px;
-    font-size: 17.5px;
+    font-size: var(--text-base);
   }
   .lead code,
   li :global(code) {
@@ -83,13 +84,13 @@ const tone = (kind: string) =>
     margin: 0;
     color: var(--heading);
     font-family: var(--font-mono);
-    font-size: 15px;
+    font-size: var(--text-md);
     font-weight: 500;
   }
   .date {
     margin: 0;
     color: var(--muted);
-    font-size: 13px;
+    font-size: var(--text-sm);
   }
   ul {
     margin: 0;
@@ -101,13 +102,13 @@ const tone = (kind: string) =>
     align-items: baseline;
     gap: 12px;
     margin-bottom: 8px;
-    font-size: 14.5px;
+    font-size: var(--text-sm);
   }
   .kind {
     flex-shrink: 0;
     min-width: 76px;
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--text-xs);
     letter-spacing: 0.05em;
     text-transform: uppercase;
   }

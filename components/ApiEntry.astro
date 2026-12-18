@@ -71,24 +71,24 @@ const { kind, name, signature, lang = 'rust', since, params = [] } = Astro.props
     border-radius: 5px;
     color: var(--muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--text-xs);
     letter-spacing: 0.06em;
     text-transform: uppercase;
   }
   .name {
     color: var(--heading);
-    font-size: 14.5px;
+    font-size: var(--text-sm);
     font-weight: 500;
   }
   .since {
     margin-left: auto;
     color: var(--muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--text-xs);
   }
   .body {
     padding: 20px;
-    font-size: 14.5px;
+    font-size: var(--text-sm);
   }
   .sig {
     margin-bottom: 18px;
@@ -106,7 +106,7 @@ const { kind, name, signature, lang = 'rust', since, params = [] } = Astro.props
     margin-bottom: 8px !important;
     color: var(--muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--text-xs);
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
@@ -120,17 +120,17 @@ const { kind, name, signature, lang = 'rust', since, params = [] } = Astro.props
     align-items: baseline;
     padding: 10px 0;
     border-top: 1px solid var(--border);
-    font-size: 14px;
+    font-size: var(--text-sm);
   }
   dd {
     margin: 0;
   }
   dt code {
     color: var(--heading);
-    font-size: 13px;
+    font-size: var(--text-sm);
   }
   .type code {
     color: var(--accent);
-    font-size: 12.5px;
+    font-size: var(--text-xs);
   }
 </style>

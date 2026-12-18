@@ -78,7 +78,7 @@ export const collections = { docs: docsCollection() };
 | `version` | the project's manifest | Header badge, "Docs for vX"; see „Version" | 
 | `license` | `MIT` | SPDX id for footer and JSON-LD; `false` for proprietary code names no licence, and the OG image and `Hero` read "CASOON" instead of "CASOON Open Source" |
 | `branch` | `main` | "Edit this page" links |
-| `accent` | CASOON petrol | `{ light, dark }` project colour; needs 4.5:1 on `#f4f1eb` and `#151412` |
+| `accent` | CASOON turquoise | `{ light, dark }` project colour; needs 4.5:1 on `#fafafa` and `#1c1815` |
 | `favicon` | CASOON favicon | `{ svg?, ico?, appleTouch? }`, paths in the project's `public/`; each one optional |
 | `logo` | project name as text | `{ light, dark, alt?, height? }`, paths in `public/`; the header shows the image of the active theme instead of the name |
 | `ogImage` | generated `og.png` | path in `public/` (1200 × 630); set, the theme writes no `og.png` and `og:image` points to the file |
@@ -88,6 +88,7 @@ export const collections = { docs: docsCollection() };
 | `showcase` | `./src/showcase.ts` | Module exporting `examples: ShowcaseExample[]`, or `false` |
 | `showcaseLayout` | `list` | Showcase overview: `list` (every example in turn) or `explorer`; see „Showcase explorer" |
 | `useCases` | `./src/use-cases.ts` if it exists | Module exporting `useCases: UseCase[]` (and optionally `lead`, `tradeoffs`), or `false`; see „Use cases" |
+| `elements` | `false` | the theme's own catalogue at `/elements/`: every component grouped by its job, rated (recommended, solid, use sparingly), each with its own page showing the live component, the code for that example and its `Props`; for the theme's site, not for project pages. The same catalogue ships as `ELEMENTS.md` in the package |
 | `demo` | `false` | Header label of a live demo page; the project supplies `src/pages/demo.astro` |
 | `nav` | `[]` | Further header entries after the theme's own: `{ label, href }` with an absolute `https://` URL, e.g. a related site |
 | `mdxComponents` | – | Module exporting `components` for docs MDX, next to the theme's; see „Docs frontmatter" |
@@ -138,7 +139,9 @@ Import from `@casoon/pages-theme/components` in `.astro` files; available direct
 
 | Component | Use |
 | --- | --- |
-| `Hero` | Title, lead, default slot (install, badges), `output` slot (real output), `caption` slot (one line under it, split layout); `layout`, `command`, `tone` and `bleed` pick the variant |
+| `Hero` | Title, lead, default slot (install, badges), `output` slot (real output), `caption` slot (one line under it, split layout); `layout`, `command`, `tone` and `bleed` pick the variant; `layout="stage"` sets title and lead, the `install` slot beside buttons and badges, and the `art` slot (e.g. `Transform`) across the column below |
+| `DotArt` | One picture of what the project does, as dots on a grid in the theme's colours; layers are dot maps (`#` `.` `*`, one character per dot) or picture files sampled at build time, and they move apart with the mouse and on scroll (the theme's own script; still under reduced motion) |
+| `Transform` | What the project does, on real output: input in a terminal, an arrow of dots, the result in a browser window; several `items` become tabs (CSS only); `ansi` is rendered at build time, `html` takes your own renderer's result |
 | `AnchorGrid` | Card grid under the hero, each linking to a section further down or out to a doc |
 | `Install` | Install command per ecosystem, CSS-only tabs, copy button; long commands wrap at spaces and after a `/` |
 | `Badge`, `Badges` | Static badges (no external badge services); `tone` `solid`, `soft` or `muted` marks result classes |
@@ -310,8 +313,8 @@ Each page gets canonical URL, meta description, Open Graph and `twitter:card`
   Without `tagline` the start page is `<name> | CASOON`. Keep the tagline to a few words, so the
   title stays under about 60 characters; `description` remains the meta description.
 - **OG image:** `og.png` (1200×630) is rendered at build time from name, tagline, description
-  and address, in the theme's fonts on the light sand ground, with a short rule and the address
-  in petrol (the project's light `accent` when set).
+  and address, in the theme's fonts on the light ground, with a short rule and the address
+  in turquoise (the project's light `accent` when set).
 - **Sitemap:** `sitemap.xml` lists every built page except 404, linked from the head. Docs
   pages and the changelog carry `<lastmod>` from their last commit. That needs the full git
   history: a shallow clone, the default of `actions/checkout`, gets no dates at all, so the
@@ -338,7 +341,7 @@ to it as well.
 
 ## Rules the theme enforces
 
-- No external requests: fonts are bundled (Inter, Onest, JetBrains Mono, Latin subset; licence
+- No external requests: fonts are bundled (Source Sans 3, Onest, JetBrains Mono, Latin subset; licence
   in `fonts/OFL.txt`), no CDNs, embeds, analytics or cookies.
 - JavaScript: two small inline scripts (theme before first paint; theme toggle and copy
   buttons). Tabs, `Tour` and the showcase explorer work without JavaScript. The one exception is a `Demo` stage, see above.

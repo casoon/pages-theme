@@ -5,6 +5,8 @@
  *   stack     — centred text, then a band: `source` slot → `command` → `output` slot
  *   editorial — full-width title, lead beside the default slot, `output` slot below;
  *               `bleed` runs the output down out of the hero
+ *   stage     — title and lead, the `install` slot beside the default slot (buttons, badges),
+ *               then the `art` slot across the column (e.g. `Transform` or `DotArt`)
  * The optional `caption` slot sets one line under the `output` (split layout), e.g. a
  * link to the live demo.
  * `tone="invert"` puts any of them on a dark brand ground.
@@ -16,7 +18,7 @@ interface Props {
   title: string;
   lead: string;
   eyebrow?: string;
-  layout?: 'split' | 'stack' | 'editorial';
+  layout?: 'split' | 'stack' | 'editorial' | 'stage';
   /** Shown between the `source` and `output` slots of the stack layout, e.g. `astro build`. */
   command?: string;
   tone?: 'plain' | 'invert';
@@ -27,9 +29,9 @@ interface Props {
   bleed?: boolean;
   /**
    * `layout="split"` output framing:
-   * - `'glow'` (default) — rounded surface card with the slowly turning orange arc
-   * - `'glow-edge'` — tight 2px glow ring hugging a self-framed output (e.g. a terminal) with no white card behind it
-   * - `'plain'` — subtle static border without the glow animation
+   * - `'glow'` (default) — a light card with a hairline around the output
+   * - `'glow-edge'` — no card: a self-framed output (e.g. a terminal) stands on its own
+   * - `'plain'` — the output in a surface card with a hairline
    * - `'none'` — no outer frame at all; the slotted element carries its own shadow and chrome
    */
   frame?: 'glow' | 'glow-edge' | 'plain' | 'none';
@@ -189,16 +191,51 @@ const family = eyebrow.match(/^CASOON\b\s*(?:·\s*)?(.*)$/);
       </div>
     )
   }
+  {
+    layout === 'stage' && (
+      <div class="inner">
+        <p class:list={['eyebrow', family && 'family']}>
+          {family ? (
+            <>
+              <span class="name">CASOON</span>
+              {family[1] && <span class="rest">{family[1]}</span>}
+            </>
+          ) : (
+            eyebrow
+          )}
+        </p>
+        <h1>{title}</h1>
+        <p class="lead">{lead}</p>
+        <div class="row">
+          {Astro.slots.has('install') && (
+            <div class="install">
+              <slot name="install" />
+            </div>
+          )}
+          <div class="actions">
+            <slot />
+          </div>
+        </div>
+        {Astro.slots.has('art') && (
+          <div class="art">
+            <slot name="art" />
+          </div>
+        )}
+      </div>
+    )
+  }
 </section>
 
 <style>
-  /* Sand ground. */
+  /* Tinted ground. */
   .hero {
     position: relative;
     margin-top: calc(-1 * (var(--header-h) + 14px));
     padding-top: calc(var(--header-h) + 14px);
     background: var(--bg-deep);
-    overflow: hidden;
+    /* clip, not hidden: hidden makes the hero a scroll container, and the art's view timeline
+       would then follow the hero instead of the page. */
+    overflow: clip;
   }
   .inner {
     position: relative;
@@ -206,138 +243,64 @@ const family = eyebrow.match(/^CASOON\b\s*(?:·\s*)?(.*)$/);
     margin: 0 auto;
     padding: 88px var(--gutter) 96px;
   }
+  /* Eyebrow (CASOON): a 32 px line in the accent, then mono text in muted. */
   .eyebrow {
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin: 0 0 18px;
-    color: var(--heading);
-    font-size: 15px;
+    gap: 12px;
+    margin: 0 0 24px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.12em;
     line-height: 1.6;
     text-transform: uppercase;
   }
   .eyebrow::before {
     content: '';
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--accent-fill);
-  }
-  /* Family badge: logo mark, the name in wide caps, then the rest after a hairline. A slow
-     sheen crosses it now and then. */
-  .eyebrow.family {
-    position: relative;
-    display: inline-flex;
-    gap: 0;
-    padding: 3px 12px 3px 3px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--surface) 60%, transparent);
-    font-size: 11px;
-    letter-spacing: 0.06em;
-    line-height: 1;
-  }
-  .eyebrow.family::before {
-    content: none;
-  }
-  .eyebrow.family::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.3) 50%, transparent 65%);
-    translate: -100% 0;
-    animation: family-sheen 7s ease-in-out 1.5s infinite;
-    pointer-events: none;
-  }
-  @keyframes family-sheen {
-    0% {
-      translate: -100% 0;
-    }
-    25%,
-    100% {
-      translate: 100% 0;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .eyebrow.family::after {
-      content: none;
-    }
+    flex: none;
+    width: 32px;
+    height: 1px;
+    background: var(--accent-top);
   }
   .mark {
-    display: grid;
-    place-items: center;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background: #028baa;
-  }
-  .mark svg {
-    width: 9px;
-    height: 9px;
-    fill: #fff;
+    display: none;
   }
   .name {
-    margin-left: 8px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-  }
-  .rest {
-    margin-left: 9px;
-    padding-left: 9px;
-    border-left: 1px solid var(--border);
-    color: var(--muted);
+    color: var(--heading);
     font-weight: 500;
   }
-  h1 {
-    margin: 0 0 28px;
-    color: var(--heading);
-    font-size: clamp(44px, 6vw, 84px);
-    font-weight: 600;
-    letter-spacing: -0.035em;
-    line-height: 0.98;
+  .rest {
+    margin-left: 10px;
   }
   .lead {
     max-width: 31rem;
     margin: 0 0 34px;
     color: var(--heading);
-    font-size: 20px;
+    font-size: var(--text-lg);
     line-height: 1.6;
   }
-  /* Output in a card whose edge carries a slowly turning orange arc. */
+  /* Output in a quiet frame: a line, no shadow (CASOON: lines instead of shadows). `glow`
+     keeps a light card around the output, `glow-edge` only the line, `plain` a surface card. */
   .glow {
-    position: relative;
-    isolation: isolate;
     overflow: hidden;
-    border-radius: 30px;
-    background: var(--bg-deep);
-    box-shadow: var(--shadow-lift);
-  }
-  .glow::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    top: 50%;
-    left: 50%;
-    width: 220%;
-    aspect-ratio: 1;
-    translate: -50% -50%;
-    background: conic-gradient(rgb(236 74 32 / 0) 0deg 185deg, #ec4a20 360deg);
-    animation: glow-spin 8.15s linear infinite;
-  }
-  .glow-inner {
-    margin: 4px;
-    overflow: hidden;
-    border-radius: 27px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-step);
     background: var(--surface);
   }
-  /* Tight 2px glow hugging a self-framed element (terminal, window mockup) with no light card behind it. */
+  .glow-inner {
+    margin: 6px;
+    overflow: hidden;
+    border-radius: calc(var(--r-step) - 6px);
+    background: var(--surface);
+  }
   .glow-edge {
-    border-radius: calc(var(--hero-output-radius, 12px) + 2px);
+    border: 0;
+    border-radius: var(--hero-output-radius, 12px);
     background: transparent;
   }
   .glow-edge > .glow-inner {
-    margin: 2px;
+    margin: 0;
     border-radius: var(--hero-output-radius, 12px);
     background: transparent;
   }
@@ -346,22 +309,11 @@ const family = eyebrow.match(/^CASOON\b\s*(?:·\s*)?(.*)$/);
     border: 1px solid var(--border);
     border-radius: var(--hero-output-radius, var(--r-card));
     background: var(--surface);
-    box-shadow: var(--shadow);
   }
   .glow-inner :global(.terminal),
   .glow-inner :global(figure) {
     border: 0;
     border-radius: 0;
-  }
-  @keyframes glow-spin {
-    to {
-      rotate: 360deg;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .glow::before {
-      animation: none;
-    }
   }
   .output,
   .output-col {
@@ -369,17 +321,14 @@ const family = eyebrow.match(/^CASOON\b\s*(?:·\s*)?(.*)$/);
   }
   .caption {
     margin: 16px 0 0;
-    font-size: 14.5px;
+    font-size: var(--text-sm);
     font-weight: 600;
   }
   .caption :global(a) {
-    color: var(--heading);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-    text-decoration-thickness: 1px;
+    color: var(--accent);
   }
   .caption :global(a:hover) {
-    color: var(--accent);
+    color: var(--heading);
   }
 
   /* Full-width headline across both columns so long titles stay on 1–2 lines instead of
@@ -397,6 +346,9 @@ const family = eyebrow.match(/^CASOON\b\s*(?:·\s*)?(.*)$/);
     max-width: 22ch;
     margin: 0;
     font-size: clamp(38px, 5.2vw, 72px);
+    font-family: var(--font-display);
+    font-weight: var(--h-weight);
+    letter-spacing: var(--h-tracking);
     line-height: 1.03;
     text-wrap: balance;
   }
@@ -423,7 +375,7 @@ const family = eyebrow.match(/^CASOON\b\s*(?:·\s*)?(.*)$/);
     max-width: 34rem;
     margin: 0;
     color: var(--muted);
-    font-size: 14.5px;
+    font-size: var(--text-sm);
     line-height: 1.6;
   }
   /* Text column narrower, output wider (about 38 : 62), side by side down to 760 px. */
@@ -436,7 +388,7 @@ const family = eyebrow.match(/^CASOON\b\s*(?:·\s*)?(.*)$/);
   /* A terminal in the output scales with the viewport, so a 37-column line fits at 390 px. */
   .is-split .output :global(.terminal pre) {
     padding: clamp(14px, 2.2vw, 30px);
-    font-size: clamp(12px, 1.05vw, 14.5px);
+    font-size: var(--text-sm);
   }
 
   .is-stack .head {
@@ -473,13 +425,13 @@ const family = eyebrow.match(/^CASOON\b\s*(?:·\s*)?(.*)$/);
     /* The page ground, not white: on the light brand of the dark theme white reaches only 3:1. */
     color: var(--bg);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--text-xs);
     white-space: nowrap;
   }
   .arrow {
     rotate: 90deg;
     color: var(--brand);
-    font-size: 20px;
+    font-size: var(--text-lg);
     line-height: 1;
   }
   .actions {
@@ -496,6 +448,9 @@ const family = eyebrow.match(/^CASOON\b\s*(?:·\s*)?(.*)$/);
   .is-editorial h1 {
     margin-bottom: 36px;
     font-size: clamp(38px, 6.2vw, 74px);
+    font-family: var(--font-display);
+    font-weight: var(--h-weight);
+    letter-spacing: var(--h-tracking);
     line-height: 1.02;
   }
   .is-editorial .row {
@@ -580,6 +535,48 @@ const family = eyebrow.match(/^CASOON\b\s*(?:·\s*)?(.*)$/);
     }
     .is-editorial .row {
       margin-bottom: 32px;
+    }
+  }
+  /* Stage: the picture is a band across the column; its layers drift apart on scroll. */
+  .is-stage .inner {
+    padding-top: 32px;
+    padding-bottom: 72px;
+  }
+  .is-stage h1 {
+    max-width: 18ch;
+    margin: 0;
+    font-size: var(--h-display);
+    font-family: var(--font-display);
+    font-weight: var(--h-weight);
+    letter-spacing: var(--h-tracking);
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+  .is-stage .lead {
+    max-width: 42rem;
+    text-wrap: balance;
+    margin: 20px 0 28px;
+  }
+  .is-stage .row {
+    display: grid;
+    grid-template-columns: minmax(0, 560px) auto;
+    gap: 24px 40px;
+    align-items: center;
+  }
+  .install > :global(.install) {
+    max-width: none;
+  }
+  .is-stage .actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .art {
+    margin-top: clamp(24px, 3vw, 36px);
+  }
+  @media (max-width: 860px) {
+    .is-stage .row {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

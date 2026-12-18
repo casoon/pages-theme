@@ -4,11 +4,11 @@ import sharp from 'sharp';
 import type { ResolvedConfig } from '../index';
 import { eyebrow as eyebrowText } from './i18n';
 
-/** Light theme tokens (styles/tokens.css) and the logo's petrol: the card follows casoon.de. */
-const BG = '#f4f1eb';
-const HEADING = '#11100e';
-const TEXT = '#44423f';
-const MUTED = '#5c5a56';
+/** Light theme tokens (styles/tokens.css) and the logo's turquoise: the card follows casoon.de. */
+const BG = '#fafafa';
+const HEADING = '#0c0d14';
+const TEXT = '#303a4b';
+const MUTED = '#5c6b80';
 const BRAND = '#028baa';
 
 const WIDTH = 1200;

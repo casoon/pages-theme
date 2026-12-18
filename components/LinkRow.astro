@@ -27,12 +27,13 @@ const { links } = Astro.props;
     flex-wrap: wrap;
     gap: 12px 26px;
   }
+  /* The theme's one way-on link: accent, semibold, with an arrow. */
   .links a {
-    color: var(--heading);
-    font-size: 14.5px;
+    color: var(--accent);
+    font-size: var(--text-md);
     font-weight: 600;
   }
   .links a:hover {
-    color: var(--accent);
+    color: var(--heading);
   }
 </style>

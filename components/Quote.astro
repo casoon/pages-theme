@@ -1,0 +1,122 @@
+---
+/**
+ * What others wrote about the project: one quote, large, with its source, and below it a wall
+ * of the places that mention it, as wordmarks in text (no logo images, same reasoning as
+ * `Badge`). Real quotes only, with a link to where they were said. Place it inside a `Section`,
+ * which gives the space below. `source` takes the changelog's inline Markdown subset; `eyebrow`
+ * names the card and its region.
+ */
+import { inlineMarkdown } from '../lib/changelog';
+
+interface Props {
+  /** The quote, without quotation marks. */
+  text: string;
+  /** Who said it and where, e.g. "Jane Doe, Testing renderers". Inline Markdown. */
+  source: string;
+  /** Link to where the quote was said; also the blockquote's `cite`. */
+  href?: string;
+  /** Small mono line above the quote, e.g. "runemark in writing". */
+  eyebrow?: string;
+  /** Places that mention the project, shown as a wall of names. */
+  mentions?: { name: string; href?: string }[];
+}
+
+const { text, source, href, eyebrow, mentions } = Astro.props;
+---
+
+<section class="quote" aria-label={eyebrow}>
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <figure>
+    <blockquote cite={href}>
+      <p>“{text}”</p>
+    </blockquote>
+    <figcaption>
+      {href ? <a href={href} set:html={inlineMarkdown(source)} /> : <span set:html={inlineMarkdown(source)} />}
+    </figcaption>
+  </figure>
+  {
+    mentions && mentions.length > 0 && (
+      <ul class="mentions" role="list">
+        {mentions.map((m) => (
+          <li>{m.href ? <a href={m.href}>{m.name}</a> : <span>{m.name}</span>}</li>
+        ))}
+      </ul>
+    )
+  }
+</section>
+
+<style>
+  .quote {
+    padding: clamp(28px, 4vw, 48px);
+    border: 1px solid var(--border);
+    border-radius: var(--r-card);
+    background:
+      radial-gradient(90% 120% at 0% 0%, var(--accent-soft), transparent 60%),
+      var(--surface);
+  }
+  .eyebrow {
+    margin: 0 0 24px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  figure {
+    margin: 0;
+  }
+  blockquote {
+    margin: 0;
+  }
+  blockquote p {
+    max-width: 30ch;
+    margin: 0;
+    color: var(--heading);
+    font-size: clamp(24px, 3.2vw, 36px);
+    font-family: var(--font-display);
+    font-weight: var(--h-weight);
+    letter-spacing: var(--h-tracking);
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  figcaption {
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+  figcaption a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+  figcaption a:hover {
+    color: var(--heading);
+  }
+  .mentions {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 8px 24px;
+    margin: clamp(28px, 4vw, 44px) 0 0;
+    padding: clamp(24px, 3vw, 32px) 0 0;
+    border-top: 1px solid var(--border);
+    list-style: none;
+  }
+  .mentions li {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .mentions a,
+  .mentions span {
+    color: var(--muted);
+    font-size: var(--text-md);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .mentions a:hover {
+    color: var(--heading);
+  }
+</style>

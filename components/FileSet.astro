@@ -123,7 +123,7 @@ const panels =
     border-top: 2px solid transparent;
     color: var(--muted);
     font-family: var(--font-mono);
-    font-size: 12.5px;
+    font-size: var(--text-xs);
     text-align: center;
     cursor: pointer;
   }
@@ -148,7 +148,7 @@ const panels =
     }
     label {
       padding: 13px 6px;
-      font-size: 12px;
+      font-size: var(--text-xs);
     }
   }
   .panel {
@@ -173,7 +173,7 @@ const panels =
     padding: 16px 20px;
     overflow: auto;
     color: var(--text);
-    font-size: 12.5px;
+    font-size: var(--text-xs);
     line-height: 1.75;
   }
   .meta {
@@ -185,7 +185,7 @@ const panels =
     border-top: 1px solid var(--border);
     color: var(--muted);
     font-family: var(--font-mono);
-    font-size: 11.5px;
+    font-size: var(--text-xs);
   }
   .path {
     color: var(--accent);
@@ -210,7 +210,7 @@ const panels =
     margin: 0 0 8px;
     color: var(--heading);
     font-family: var(--font-mono);
-    font-size: 13.5px;
+    font-size: var(--text-sm);
     font-weight: 500;
   }
   .grid pre {
@@ -218,14 +218,14 @@ const panels =
     margin: 0;
     overflow: hidden;
     color: var(--muted);
-    font-size: 11.5px;
+    font-size: var(--text-xs);
     line-height: 1.7;
     /* The excerpt ends in a fade, so the cut reads as deliberate rather than broken. */
     mask-image: linear-gradient(to bottom, #000 58%, transparent);
   }
   .grid .note {
     margin: 8px 0 0;
-    font-size: 12.5px;
+    font-size: var(--text-xs);
     line-height: 1.5;
   }
 
@@ -250,13 +250,13 @@ const panels =
     margin: 0 0 5px;
     color: var(--heading);
     font-family: var(--font-mono);
-    font-size: 14px;
+    font-size: var(--text-sm);
     font-weight: 500;
   }
   .rail .note {
     margin: 0;
     color: var(--muted);
-    font-size: 12.5px;
+    font-size: var(--text-xs);
     line-height: 1.5;
   }
 </style>

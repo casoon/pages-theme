@@ -35,7 +35,7 @@ export interface CasoonPagesOptions {
   license?: string | false;
   /** Default branch, used for "Edit this page" links. Default: "main". */
   branch?: string;
-  /** Project accent colour for light and dark theme. Default: CASOON petrol. Both must meet 4.5:1 on the page background. */
+  /** Project accent colour for light and dark theme. Default: CASOON turquoise. Both must meet 4.5:1 on the page background. */
   accent?: { light: string; dark: string };
   /**
    * Project favicon, as paths in the project's `public/` (resolved with `base`). Each one is
@@ -73,6 +73,12 @@ export interface CasoonPagesOptions {
    * "./src/use-cases.ts" when that file exists. Adds the /use-cases/ page and its header entry.
    */
   useCases?: string | false;
+  /**
+   * The theme's own catalogue of its building blocks at /elements/ (an overview and a page per
+   * element with the live component), and its header entry. Default: false. Meant for the
+   * theme's own site, not for project pages.
+   */
+  elements?: boolean;
   /**
    * Live demo: the header label linking to /demo/, or false for none. Default: false.
    * Pass `{ label, de }` to customise the German label when `src/pages/de/demo.astro` exists.
@@ -137,6 +143,7 @@ export interface ResolvedConfig
   changelog: string | null;
   hasShowcase: boolean;
   hasUseCases: boolean;
+  elements: boolean;
   /** Header label of the demo page, or an empty string when there is none. */
   demo: string;
   /** Optional German header label of the demo page. */
@@ -221,6 +228,7 @@ export default function casoonPages(options: CasoonPagesOptions): AstroIntegrati
           hasShowcase: showcasePath !== null,
           showcaseLayout: options.showcaseLayout ?? 'list',
           hasUseCases: useCasesPath !== null,
+          elements: options.elements ?? false,
           demo:
             options.demo === false || options.demo === undefined
               ? ''
@@ -252,6 +260,10 @@ export default function casoonPages(options: CasoonPagesOptions): AstroIntegrati
           route('/showcase/[slug]', 'showcase/[slug].astro');
         }
         if (resolved.hasUseCases) route('/use-cases', 'use-cases.astro');
+        if (resolved.elements) {
+          route('/elements', 'elements/index.astro');
+          route('/elements/[name]', 'elements/[name].astro');
+        }
         if (resolved.changelog) route('/changelog', 'changelog.astro');
         route('/404', '404.astro');
 

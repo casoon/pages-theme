@@ -49,9 +49,9 @@ const { eyebrow, title, lead, stages, size = 'section' } = Astro.props;
 
 <style>
   .flow {
-    max-width: var(--max);
+    max-width: var(--max-wide);
     margin: 0 auto;
-    padding: 0 24px var(--section-y);
+    padding: 0 var(--gutter) var(--section-y);
   }
   header {
     max-width: 720px;
@@ -61,13 +61,14 @@ const { eyebrow, title, lead, stages, size = 'section' } = Astro.props;
     margin: 0 0 20px;
     color: var(--heading);
     font-size: var(--h-size, var(--h-section));
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    font-family: var(--font-display);
+    font-weight: var(--h-weight);
+    letter-spacing: var(--h-tracking);
     line-height: 1.1;
   }
   .lead {
     margin: 0;
-    font-size: 18px;
+    font-size: var(--text-base);
     line-height: 1.65;
   }
   .lead :global(strong) {
@@ -103,7 +104,7 @@ const { eyebrow, title, lead, stages, size = 'section' } = Astro.props;
     border-radius: 50%;
     background: var(--accent-fill);
     color: #fff;
-    font-size: 13px;
+    font-size: var(--text-sm);
     line-height: 1;
     transform: translateX(-50%);
   }
@@ -124,7 +125,7 @@ const { eyebrow, title, lead, stages, size = 'section' } = Astro.props;
     margin: 0 0 18px;
     color: var(--muted);
     font-family: var(--font-mono);
-    font-size: 12.5px;
+    font-size: var(--text-xs);
     letter-spacing: 0.04em;
     text-transform: uppercase;
   }
@@ -138,18 +139,19 @@ const { eyebrow, title, lead, stages, size = 'section' } = Astro.props;
     background: var(--surface);
     color: var(--heading);
     font-family: var(--font-mono);
-    font-size: 13.5px;
+    font-size: var(--text-sm);
   }
   h3 {
     margin: 0 0 8px;
     color: var(--heading);
-    font-size: 20px;
+    font-size: var(--text-lg);
+    font-family: var(--font-display);
     font-weight: 600;
     line-height: 1.3;
   }
   .body {
     margin: 0;
-    font-size: 15.5px;
+    font-size: var(--text-md);
     line-height: 1.56;
   }
   .body :global(code) {

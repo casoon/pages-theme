@@ -126,7 +126,7 @@ const List = numbered ? 'ol' : 'ul';
     gap: 10px;
     margin: 0 0 16px;
     color: var(--heading);
-    font-size: 14px;
+    font-size: var(--text-sm);
     text-transform: uppercase;
   }
   .index {
@@ -137,14 +137,15 @@ const List = numbered ? 'ol' : 'ul';
     margin: 0 0 20px;
     color: var(--heading);
     font-size: var(--h-sub);
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    font-family: var(--font-display);
+    font-weight: var(--h-weight);
+    letter-spacing: var(--h-tracking);
     line-height: 1.12;
     text-wrap: balance;
   }
   .lead {
     margin: 0 0 20px;
-    font-size: 18px;
+    font-size: var(--text-base);
     line-height: 1.65;
   }
   .note {
@@ -152,7 +153,7 @@ const List = numbered ? 'ol' : 'ul';
     padding-left: 20px;
     border-left: 1px solid var(--border-strong);
     color: var(--heading);
-    font-size: 16px;
+    font-size: var(--text-md);
     line-height: 1.6;
   }
   .lead :global(strong),
@@ -182,7 +183,7 @@ const List = numbered ? 'ol' : 'ul';
     margin: 0 0 28px;
     padding: 0;
     list-style: none;
-    font-size: 16px;
+    font-size: var(--text-md);
     line-height: 1.6;
   }
   .points.is-numbered {
@@ -207,7 +208,7 @@ const List = numbered ? 'ol' : 'ul';
     background: var(--ink);
     color: var(--bg);
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: var(--text-xs);
     counter-increment: point;
   }
   .is-numbered .mark::before {

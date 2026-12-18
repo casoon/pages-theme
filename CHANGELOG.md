@@ -6,6 +6,33 @@ site renders.
 
 ## [Unreleased]
 
+## [0.30.0] - 2026-12-18
+
+### Added
+
+- **Bento:** cards of unequal weight for the parts of a project, each with one visual: a screenshot, narrowing steps, tags or one large figure.
+- **Quote:** one quote about the project with its linked source, and a wall of the places that mention it.
+- **Elements:** `elements: true` adds `/elements/`, the theme's catalogue of its components: grouped by job, rated, filterable without script, and a page per component with the live component, the code for the example and its props. The starter turns it on for the theme's own site only.
+- **Elements:** the package ships `ELEMENTS.md`, the same catalogue as text: components by need, rating, use, avoid and an example each, for picking components when building a project page.
+- **DotArt:** a picture of what the project does, drawn as dots in the theme's colours from dot maps or picture files; its layers move apart with the mouse and on scroll.
+- **Hero:** `layout="stage"`: title and lead, the install commands beside the buttons, then one picture across the column (`art` slot).
+- **Transform:** real output twice, raw in a terminal and as a page in a browser window with one line selected and a copy button, an arrow of dots between them and tabs for several examples.
+
+### Changed
+
+- **Design:** the theme follows the CASOON design system: turquoise accent on a cool light ground (warm dark ground in the dark theme), Source Sans 3 for text instead of Inter, light Onest display headings, and lines instead of hard shadows.
+- **Design:** one type scale for all components (`--text-xs` to `--text-lg`, `--h-card`, display tokens `--h-display`, `--h-section`, `--h-sub`); labels are 12 px at least.
+- **Design:** every section of the start page shares one content column, so left edges line up from the hero to the footer.
+- **Button:** the primary button is a dark pill (light in the dark theme), the secondary one an outlined pill; the header link to the repository follows the primary.
+- **Hero:** the eyebrow is a short accent line with mono text; the output sits in a quiet frame with a hairline instead of the turning arc.
+- **LinkRow:** links in the accent colour, the one way-on link style of the theme.
+- **Starter:** the start page opens with the stage hero and `Transform` on three sample outputs; the numbers band follows the tour instead of the hero.
+
+### Fixed
+
+- **Code blocks:** a long line scrolled to its end keeps the block's right padding.
+- **Section:** in `width="full"` the picture of a `Figure` keeps the wide content column; only its ground runs edge to edge, so the picture no longer grows with the window.
+
 ## [0.29.0] - 2026-12-17
 
 ### Added

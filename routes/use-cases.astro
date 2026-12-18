@@ -135,7 +135,7 @@ const pageLead = lead ?? s.useCasesLead(config.name, items.length);
     padding: 0;
     list-style: none;
     color: var(--muted);
-    font-size: 13px;
+    font-size: var(--text-sm);
   }
   .crumb li + li::before {
     content: '/';
@@ -161,15 +161,16 @@ const pageLead = lead ?? s.useCasesLead(config.name, items.length);
     margin: 0;
     color: var(--heading);
     font-size: clamp(44px, 6vw, 84px);
-    font-weight: 600;
-    letter-spacing: -0.035em;
+    font-family: var(--font-display);
+    font-weight: var(--h-weight);
+    letter-spacing: var(--h-tracking);
     line-height: 0.98;
   }
   .lead {
     flex: 1 1 380px;
     margin: 0;
     color: var(--heading);
-    font-size: 20px;
+    font-size: var(--text-lg);
     line-height: 1.5;
   }
   .featured {
@@ -204,7 +205,7 @@ const pageLead = lead ?? s.useCasesLead(config.name, items.length);
     gap: 10px;
     margin: 0 0 16px;
     color: var(--heading);
-    font-size: 14px;
+    font-size: var(--text-sm);
     text-transform: uppercase;
   }
   .index {
@@ -215,14 +216,15 @@ const pageLead = lead ?? s.useCasesLead(config.name, items.length);
     margin: 0 0 20px;
     color: var(--heading);
     font-size: var(--h-sub);
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    font-family: var(--font-display);
+    font-weight: var(--h-weight);
+    letter-spacing: var(--h-tracking);
     line-height: 1.12;
     text-wrap: balance;
   }
   .body {
     margin: 0 0 24px;
-    font-size: 18px;
+    font-size: var(--text-base);
   }
   .body :global(code),
   .steps :global(code),
@@ -255,7 +257,7 @@ const pageLead = lead ?? s.useCasesLead(config.name, items.length);
     background: var(--ink);
     color: var(--bg);
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: var(--text-xs);
   }
   .links {
     display: flex;
@@ -268,7 +270,7 @@ const pageLead = lead ?? s.useCasesLead(config.name, items.length);
     gap: 8px;
     min-height: 44px;
     color: var(--accent);
-    font-size: 15px;
+    font-size: var(--text-md);
     font-weight: 500;
   }
   .links a::after {
@@ -299,11 +301,14 @@ const pageLead = lead ?? s.useCasesLead(config.name, items.length);
   .row h2 {
     margin-bottom: 16px;
     font-size: clamp(26px, 2.6vw, 34px);
+    font-family: var(--font-display);
+    font-weight: var(--h-weight);
+    letter-spacing: var(--h-tracking);
     line-height: 1.15;
   }
   .row .body {
     margin-bottom: 12px;
-    font-size: 17px;
+    font-size: var(--text-base);
   }
   .specs {
     display: flex;
@@ -311,7 +316,7 @@ const pageLead = lead ?? s.useCasesLead(config.name, items.length);
     flex-direction: column;
     min-width: 0;
     margin: 0;
-    font-size: 15.5px;
+    font-size: var(--text-md);
   }
   .specs div {
     display: flex;
@@ -325,7 +330,7 @@ const pageLead = lead ?? s.useCasesLead(config.name, items.length);
     flex: 0 0 110px;
     color: var(--muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--text-xs);
     letter-spacing: 0.09em;
     line-height: 2.1;
     text-transform: uppercase;

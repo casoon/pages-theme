@@ -89,7 +89,7 @@ const factsAsList = facts !== undefined && ![1, 2, 3, 4, 6].includes(facts.lengt
   }
   .title {
     color: var(--heading);
-    font-size: 17px;
+    font-size: var(--text-base);
     font-weight: 600;
   }
   .legend {
@@ -98,7 +98,7 @@ const factsAsList = facts !== undefined && ![1, 2, 3, 4, 6].includes(facts.lengt
     gap: 6px 16px;
     color: var(--muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--text-xs);
   }
   .legend span {
     display: flex;
@@ -128,7 +128,7 @@ const factsAsList = facts !== undefined && ![1, 2, 3, 4, 6].includes(facts.lengt
   }
   .label {
     color: var(--heading);
-    font-size: 15px;
+    font-size: var(--text-md);
     font-weight: 500;
   }
   .line {
@@ -152,7 +152,7 @@ const factsAsList = facts !== undefined && ![1, 2, 3, 4, 6].includes(facts.lengt
     width: 72px;
     color: var(--heading);
     font-family: var(--font-mono);
-    font-size: 13px;
+    font-size: var(--text-sm);
     text-align: right;
   }
   .visually-hidden {
@@ -205,24 +205,24 @@ const factsAsList = facts !== undefined && ![1, 2, 3, 4, 6].includes(facts.lengt
   }
   .is-list dd {
     margin: 0;
-    font-size: 17px;
+    font-size: var(--text-base);
     text-align: right;
   }
   dt {
     color: var(--muted);
-    font-size: 13.5px;
+    font-size: var(--text-sm);
     line-height: 1.45;
   }
   dd {
     margin: 2px 0 0;
     color: var(--heading);
-    font-size: 20px;
+    font-size: var(--text-lg);
     font-weight: 600;
   }
   .note {
     margin: 20px 0 0;
     color: var(--muted);
-    font-size: 14px;
+    font-size: var(--text-sm);
     line-height: 1.5;
   }
   .note :global(a) {

@@ -97,11 +97,11 @@ const banded = tone !== 'plain';
   .number {
     margin: 0;
     color: var(--accent);
-    font-family: var(--font-mono);
     font-size: clamp(64px, 10vw, 140px);
-    font-weight: 500;
+    font-family: var(--font-display);
+    font-weight: var(--h-weight);
+    letter-spacing: var(--h-tracking);
     line-height: 0.9;
-    letter-spacing: -0.04em;
   }
   .body {
     min-width: 0;
@@ -109,15 +109,16 @@ const banded = tone !== 'plain';
   .eyebrow {
     margin: 0 0 16px;
     color: var(--heading);
-    font-size: 14px;
+    font-size: var(--text-sm);
     text-transform: uppercase;
   }
   h2 {
     margin: 0 0 24px;
     color: var(--heading);
     font-size: clamp(40px, 6vw, 76px);
-    font-weight: 600;
-    letter-spacing: -0.03em;
+    font-family: var(--font-display);
+    font-weight: var(--h-weight);
+    letter-spacing: var(--h-tracking);
     line-height: 1.04;
     text-wrap: balance;
   }
@@ -125,7 +126,7 @@ const banded = tone !== 'plain';
     max-width: 56ch;
     margin: 0 0 28px;
     color: var(--text);
-    font-size: clamp(18px, 1.6vw, 20px);
+    font-size: var(--text-lg);
     line-height: 1.6;
   }
   .lead :global(strong) {
@@ -151,7 +152,7 @@ const banded = tone !== 'plain';
     padding: 0;
     list-style: none;
     font-family: var(--font-mono);
-    font-size: 13.5px;
+    font-size: var(--text-sm);
   }
   .items li {
     padding-right: 16px;

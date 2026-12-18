@@ -1,6 +1,6 @@
 {
   "name": "@casoon/pages-theme",
-  "version": "0.29.0",
+  "version": "0.30.0",
   "description": "Shared Astro theme for the GitHub Pages sites of CASOON open-source projects",
   "type": "module",
   "license": "MIT",
@@ -37,7 +37,8 @@
     "layouts",
     "lib",
     "routes",
-    "styles"
+    "styles",
+    "ELEMENTS.md"
   ],
   "keywords": [
     "astro-integration",
@@ -49,10 +50,11 @@
     "dev": "pnpm --filter starter-site dev",
     "build": "pnpm --filter starter-site build",
     "preview": "pnpm --filter starter-site preview",
-    "check": "biome check .",
+    "check": "biome check . && node scripts/elements-md.ts --check",
     "check:fix": "biome check --write .",
     "type-check": "pnpm --filter starter-site type-check",
-    "test:accent": "node scripts/test-accent.mjs"
+    "test:accent": "node scripts/test-accent.mjs",
+    "elements": "node scripts/elements-md.ts"
   },
   "peerDependencies": {
     "astro": "^7.3.2"

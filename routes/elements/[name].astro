@@ -1,0 +1,253 @@
+---
+import config from 'virtual:casoon-pages/config';
+import CodeBlock from '../../components/CodeBlock.astro';
+import Base from '../../layouts/Base.astro';
+import { inlineMarkdown } from '../../lib/changelog';
+import { type Element, elements, exampleCode, groups, ratings, slug } from '../../lib/elements';
+import { url } from '../../lib/url';
+import Example from './Example.astro';
+
+export function getStaticPaths() {
+  return elements.map((element, i) => ({
+    params: { name: slug(element.name) },
+    props: { element, prev: elements[i - 1], next: elements[i + 1] },
+  }));
+}
+
+interface Props {
+  element: Element;
+  prev?: Element;
+  next?: Element;
+}
+
+const { element, prev, next } = Astro.props;
+const group = groups.find((g) => g.id === element.group);
+const rating = ratings[element.rating];
+const sources = import.meta.glob('../../components/*.astro', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>;
+const source = sources[`../../components/${element.name}.astro`] ?? '';
+// The Props interface as written in the component, comments included.
+const start = source.indexOf('interface Props');
+let props = '';
+if (start !== -1) {
+  let depth = 0;
+  for (let i = source.indexOf('{', start); i < source.length; i++) {
+    if (source[i] === '{') depth++;
+    if (source[i] === '}' && --depth === 0) {
+      props = source.slice(start, i + 1);
+      break;
+    }
+  }
+}
+const code = exampleCode(element);
+---
+
+<Base title={`${element.name} · Elements`} description={element.does.replace(/`/g, '')}>
+  <section class="head">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href={url()}>{config.name}</a></li>
+        <li><a href={url('elements/')}>Elements</a></li>
+        <li aria-current="page">{element.name}</li>
+      </ol>
+    </nav>
+    <p class="group">{group?.title}</p>
+    <h1>{element.name}</h1>
+    <p class="lead" set:html={inlineMarkdown(element.does)} />
+    <dl class="facts">
+      <div>
+        <dt>Rating</dt>
+        <dd>
+          <span class="rating" data-level={rating.level}>
+            <span class="dots" aria-hidden="true"><i /><i /><i /></span>
+            {rating.label}
+          </span>
+          <span class="note">{rating.note}</span>
+        </dd>
+      </div>
+      <div>
+        <dt>Use</dt>
+        <dd set:html={inlineMarkdown(element.use)} />
+      </div>
+      <div>
+        <dt>Avoid</dt>
+        <dd set:html={inlineMarkdown(element.avoid)} />
+      </div>
+    </dl>
+  </section>
+
+  {
+    element.example ? (
+      <section class="live" aria-label="Live example">
+        <p class="label">Live</p>
+        <div class="stage">
+          <Example element={element} />
+        </div>
+      </section>
+    ) : (
+      element.see && (
+        <section class="head">
+          <p class="see">
+            This element needs real files or a whole page around it. See it on{' '}
+            <a href={url(element.see.href)}>{element.see.label.toLowerCase()}</a>.
+          </p>
+        </section>
+      )
+    )
+  }
+
+  <section class="code">
+    {code && <CodeBlock title={`${element.name} · example`} lang="astro" code={code} />}
+    {props && <CodeBlock title={`${element.name}.astro · Props`} lang="ts" code={props} />}
+    <nav class="pager" aria-label="Elements">
+      {prev ? <a href={url(`elements/${slug(prev.name)}/`)}>← {prev.name}</a> : <span />}
+      <a href={url('elements/')}>All elements</a>
+      {next ? <a href={url(`elements/${slug(next.name)}/`)}>{next.name} →</a> : <span />}
+    </nav>
+  </section>
+</Base>
+
+<style>
+  .head,
+  .code {
+    max-width: var(--max-wide);
+    margin: 0 auto;
+    padding: 24px var(--gutter) 0;
+  }
+  .crumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 28px;
+    padding: 0;
+    color: var(--muted);
+    font-size: var(--text-sm);
+    list-style: none;
+  }
+  .crumb li + li::before {
+    content: '/';
+    margin-right: 8px;
+  }
+  .crumb a {
+    color: var(--muted);
+  }
+  .group {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--h-section);
+    font-weight: var(--h-weight);
+    letter-spacing: var(--h-tracking);
+  }
+  .lead {
+    max-width: 42rem;
+    margin: 16px 0 32px;
+    font-size: var(--text-lg);
+    line-height: 1.6;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin: 0;
+    padding: 20px 0;
+    border-block: 1px solid var(--border);
+  }
+  dt {
+    margin-bottom: 6px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  dd {
+    margin: 0;
+    font-size: var(--text-md);
+    line-height: 1.5;
+  }
+  .rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--heading);
+    font-weight: 600;
+  }
+  .note {
+    display: block;
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+  .dots {
+    display: flex;
+    gap: 3px;
+  }
+  .dots i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--border-strong);
+  }
+  .rating[data-level='3'] .dots i,
+  .rating[data-level='2'] .dots i:nth-child(-n + 2),
+  .rating[data-level='1'] .dots i:first-child {
+    background: var(--accent);
+  }
+  .live {
+    margin-top: 40px;
+  }
+  .label {
+    max-width: var(--max-wide);
+    margin: 0 auto 12px;
+    padding: 0 var(--gutter);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  /* The component on the page ground as it would sit on a real page, between two hairlines. */
+  .stage {
+    padding: 48px 0;
+    border-block: 1px solid var(--border);
+  }
+  /* The stage gives the spacing; a Section inside it keeps its width but not its bottom space. */
+  .stage > :global(.section) {
+    padding-bottom: 0;
+  }
+  .see {
+    margin: 32px 0 0;
+  }
+  .see a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .code {
+    display: grid;
+    gap: 20px;
+    padding-top: 40px;
+    padding-bottom: var(--section-y);
+  }
+  .pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 20px;
+    font-weight: 600;
+  }
+  @media (max-width: 760px) {
+    .facts {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

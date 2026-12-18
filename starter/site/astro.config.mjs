@@ -22,6 +22,7 @@ export default defineConfig({
         { label: 'docs.rs', href: 'https://docs.rs/runemark' },
       ],
       showcaseLayout: 'explorer',
+      elements: true, // Workspace only: the theme's catalogue, dropped by scripts/init-site.sh
       docsGroups: {
         'getting-started': 'Getting started',
         guides: 'Guides',
