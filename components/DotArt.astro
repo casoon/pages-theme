@@ -9,8 +9,16 @@
  * over the page or the page scrolls (the theme's own script; still under reduced motion and
  * without script).
  */
+import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
-import sharp from 'sharp';
+
+// sharp is a dependency of the theme, not of the site: a page bundle cannot import it by name
+// (pnpm does not hoist it), so it is resolved from the theme's own folder, and only when a layer
+// is a picture file.
+const loadSharp = (): typeof import('sharp') => {
+  const site = createRequire(resolve(process.cwd(), 'package.json'));
+  return createRequire(site.resolve('@casoon/pages-theme'))('sharp');
+};
 
 interface Props {
   /** What the picture shows, for screen readers. */
@@ -49,7 +57,7 @@ const sampled = await Promise.all(
       });
       return { depth, rows: rows.length, dots };
     }
-    const image = sharp(resolve(process.cwd(), layer.src));
+    const image = loadSharp()(resolve(process.cwd(), layer.src));
     const { width = 1, height = 1 } = await image.metadata();
     const rows = Math.round((cols * height) / width);
     const { data } = await image
