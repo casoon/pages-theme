@@ -6,6 +6,12 @@ site renders.
 
 ## [Unreleased]
 
+## [0.30.3] - 2026-12-18
+
+### Fixed
+
+- **Hero:** links in the caption under the visual are underlined again, as before 0.30.0; in running text a link needs more than its colour (axe `link-in-text-block`).
+
 ## [0.30.2] - 2026-12-18
 
 ### Fixed

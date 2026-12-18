@@ -324,8 +324,12 @@ const family = eyebrow.match(/^CASOON\b\s*(?:·\s*)?(.*)$/);
     font-size: var(--text-sm);
     font-weight: 600;
   }
+  /* In running text a link needs more than colour (WCAG 1.4.1). */
   .caption :global(a) {
     color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    text-decoration-thickness: 1px;
   }
   .caption :global(a:hover) {
     color: var(--heading);
