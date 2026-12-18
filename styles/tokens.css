@@ -59,11 +59,13 @@
   --font-display: Onest, "Source Sans 3", -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --header-h: 66px;
-  --max: 1100px;
   /* Wide column of the start page (Hero, Split, Spotlight, Showcase, Tradeoffs, Section wide):
      their text edge lines up at every width. --gutter is its inner padding. */
   --max-wide: 1240px;
   --gutter: 40px;
+  /* The same column for blocks with the older 24 px inner padding (project-built sections,
+     the showcase pages): sized so their text edge meets that of --max-wide. */
+  --max: calc(var(--max-wide) - 2 * var(--gutter) + 48px);
 
   /* Drawings (a flow, a sequence diagram): node fill, lines, the one accent. Derived, so they
      follow the theme; text in a drawing takes --heading. */

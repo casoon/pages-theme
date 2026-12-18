@@ -6,6 +6,12 @@ site renders.
 
 ## [Unreleased]
 
+## [0.30.2] - 2026-12-18
+
+### Fixed
+
+- **Layout:** sections a project builds itself with `max-width: var(--max)` line up with the theme's sections again. Since 0.30.0 they stood indented; `--max` is now the content column for blocks with 24 px inner padding.
+
 ## [0.30.1] - 2026-12-18
 
 ### Fixed
