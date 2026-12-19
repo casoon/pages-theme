@@ -2,8 +2,8 @@
 /**
  * Cards right under the hero, each jumping to a section further down the page (or out, to a
  * doc). For projects with more than one entry point or audience — "what's in it for you,
- * specifically" before the long-form pitch. The solid label pill reuses the Hero `step` pill;
- * the tinted card background reuses the brand/accent-soft tokens Callout already carries.
+ * specifically" before the long-form pitch. All cards look alike: a thin line, the label in
+ * mono, the arrow in the accent; hover strengthens the line.
  */
 import config from 'virtual:casoon-pages/config';
 import { pageLang, t } from '../lib/i18n';
@@ -20,9 +20,7 @@ interface Props {
   heading?: string;
 }
 
-// Paper, ink, accent in turn. `tone` is kept for
-// compatibility but no longer picks the colour.
-const TONES = ['paper', 'ink', 'accent'];
+// `tone` is kept for compatibility but no longer picks a colour.
 const { items, heading } = Astro.props;
 ---
 
@@ -30,9 +28,9 @@ const { items, heading } = Astro.props;
   {heading && <p class="cp-label">{heading}</p>}
   <ul>
     {
-      items.map((item, i) => (
+      items.map((item) => (
         <li>
-          <a class={TONES[i % TONES.length]} href={item.href}>
+          <a href={item.href}>
             <span class="label">{item.label}</span>
             <h2>{item.title}</h2>
             <p>{item.body}</p>
@@ -60,78 +58,63 @@ const { items, heading } = Astro.props;
     padding: 0;
     list-style: none;
   }
-  /* 4px edge in a lighter shade of the card. */
   a {
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 12px;
     height: 100%;
-    min-height: 260px;
-    padding: 20px 20px 64px;
-    border: 4px solid #fff;
+    min-height: 220px;
+    padding: 24px 24px 72px;
+    border: 1px solid var(--border);
     border-radius: var(--r-step);
+    background: var(--surface);
     color: var(--heading);
-    transition: transform 0.2s ease;
+    transition: border-color 0.2s ease;
   }
-  a:hover {
-    transform: translateY(-3px);
-  }
-  a.paper {
-    background: var(--bg);
-  }
-  a.ink {
-    border-color: #5c6b80;
-    background: #0c0d14;
-    color: #fff;
-  }
-  a.accent {
-    border-color: var(--accent-edge);
-    background: var(--accent-fill);
-    color: #fff;
-  }
-  :global([data-theme='dark']) a.paper {
-    border-color: var(--border-strong);
+  a:hover,
+  a:focus-visible {
+    border-color: var(--accent);
   }
   .label {
-    align-self: flex-start;
-    padding: 4px 10px;
-    border-radius: 7px;
-    background: #fff;
-    box-shadow:
-      0 1px 1px rgb(0 0 0 / 0.3),
-      inset 0 0.5px 0 rgb(255 255 255 / 0.5);
-    color: #0c0d14;
-    font-size: var(--text-sm);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.12em;
     line-height: 1.6;
   }
   h2 {
     margin: 0;
     color: inherit;
+    font-family: var(--font-display);
     font-size: var(--text-lg);
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    line-height: 1.3;
+    font-weight: var(--h-weight);
+    letter-spacing: var(--h-tracking);
+    line-height: 1.25;
   }
-  p {
+  a p {
     margin: 0;
-    color: inherit;
+    color: var(--text);
     font-size: var(--text-md);
     line-height: 1.5;
   }
   .go {
     position: absolute;
-    left: 20px;
-    bottom: 16px;
-    font-size: 40px;
-    font-family: var(--font-display);
-    font-weight: var(--h-weight);
-    letter-spacing: var(--h-tracking);
+    left: 24px;
+    bottom: 20px;
+    color: var(--accent);
+    font-size: 28px;
     line-height: 1;
     transition: transform 0.2s ease;
   }
   a:hover .go,
   a:focus-visible .go {
     transform: translateX(4px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    a:hover .go,
+    a:focus-visible .go {
+      transform: none;
+    }
   }
 </style>
