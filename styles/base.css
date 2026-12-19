@@ -189,30 +189,31 @@ pre.astro-code {
   color: var(--ansi-15);
 }
 
-/* Section label used above home sections and in the docs kit */
-/* Section labels: an eyebrow with an orange dot, and as h2 a large
+/* Section labels: an eyebrow with a short accent line, like the hero's, and as h2 a large
    section heading. */
 .cp-label {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   margin: 0 0 28px;
-  font-size: var(--text-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
   font-weight: 400;
+  letter-spacing: 0.12em;
   line-height: 1.6;
   text-transform: uppercase;
-  color: var(--heading);
+  color: var(--muted);
 }
 .cp-label::before {
   content: "";
   flex: none;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent-fill);
+  width: 32px;
+  height: 1px;
+  background: var(--accent-top);
 }
 h2.cp-label {
   display: block;
+  color: var(--heading);
   margin: 0 0 40px;
   font-size: var(--h-size, var(--h-section));
   font-family: var(--font-display);

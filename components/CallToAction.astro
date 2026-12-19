@@ -23,9 +23,14 @@ const { title, href, label } = Astro.props;
     flex-direction: column;
     align-items: center;
     gap: 40px;
+    margin: 0 0 var(--section-y);
     padding: 120px 24px;
     background: var(--accent-fill);
     text-align: center;
+  }
+  /* Like Band: the next section starts without top padding, so the band keeps the gap. */
+  .cta:last-child {
+    margin-bottom: 0;
   }
   h2 {
     max-width: 18ch;

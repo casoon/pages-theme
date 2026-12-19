@@ -6,6 +6,22 @@ site renders.
 
 ## [Unreleased]
 
+## [0.30.4] - 2026-12-19
+
+### Changed
+
+- **AnchorGrid:** the cards follow the CASOON design: all alike with a thin line, the label in
+  mono and the arrow in the accent, instead of white, black and teal cards with white edges.
+- **Section labels:** `cp-label` (above `AnchorGrid` and `Flow`) is an eyebrow with a short
+  accent line, like the hero's, instead of a dot.
+
+### Fixed
+
+- **Split:** with `media="wide"`, a code block with a long line scrolls inside its block instead
+  of making the page wider than the phone screen.
+- **CallToAction:** the section after the band, such as `Faq`, no longer starts right at its
+  edge.
+
 ## [0.30.3] - 2026-12-18
 
 ### Fixed

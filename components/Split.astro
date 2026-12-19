@@ -117,6 +117,8 @@ const List = numbered ? 'ol' : 'ul';
   }
   .media-wide .media {
     display: grid;
+    /* minmax(0, …): a long code line scrolls inside its block instead of widening the page. */
+    grid-template-columns: minmax(0, 1fr);
     gap: 20px;
     flex: 2 1 560px;
   }
